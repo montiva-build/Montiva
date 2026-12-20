@@ -46,8 +46,8 @@ DisableProgramGroupPage=yes
 LicenseFile=..\..\LICENSE
 OutputDir={#Out}
 OutputBaseFilename=Montiva-{#Version}-windows-{#Suffix}-setup
-SetupIconFile=..\icons\concat.ico
-UninstallDisplayIcon={app}\concat.ico
+SetupIconFile=..\icons\montiva.ico
+UninstallDisplayIcon={app}\montiva.ico
 UninstallDisplayName=Montiva
 Compression=lzma2/max
 SolidCompression=yes
@@ -106,14 +106,14 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: "{#Stage}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "..\icons\concat.ico"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\icons\montiva.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Montiva"; Filename: "{app}\concat.exe"; IconFilename: "{app}\concat.ico"
+Name: "{autoprograms}\Montiva"; Filename: "{app}\concat.exe"; IconFilename: "{app}\montiva.ico"
 ; The way in when a graphics driver draws the window as coloured squares:
 ; it turns off Settings > General > Draw on the GPU, which that window hides.
-Name: "{autoprograms}\Montiva (safe graphics)"; Filename: "{app}\concat.exe"; Parameters: "--software"; IconFilename: "{app}\concat.ico"
-Name: "{autodesktop}\Montiva"; Filename: "{app}\concat.exe"; IconFilename: "{app}\concat.ico"; Tasks: desktopicon
+Name: "{autoprograms}\Montiva (safe graphics)"; Filename: "{app}\concat.exe"; Parameters: "--software"; IconFilename: "{app}\montiva.ico"
+Name: "{autodesktop}\Montiva"; Filename: "{app}\concat.exe"; IconFilename: "{app}\montiva.ico"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\concat.exe"; Description: "{cm:LaunchProgram,Montiva}"; Flags: nowait postinstall skipifsilent
