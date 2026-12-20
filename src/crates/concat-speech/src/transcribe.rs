@@ -178,9 +178,15 @@ struct KnownModel {
 
 /// The models the settings panel offers, fastest first.
 ///
-/// All from the official `ggerganov/whisper.cpp` conversions. Nothing bigger
-/// than `small`: `medium` is 1.5 GB and minutes-per-minute on CPU, which is
-/// the opposite of what this feature is for.
+/// All from the official `ggerganov/whisper.cpp` conversions, at
+/// [`UPSTREAM_COMMIT`], whose digests are pinned below.
+///
+/// The sizes past `small` are for what `small` cannot hear: a dialect, a
+/// name, a language whisper's small models confuse. They cost what they
+/// cost - `large-v3` is 3 GB and minutes per minute of sound on a laptop's
+/// CPU - and each one's line says so rather than leaving the download to
+/// find out. The quantised Turbo is the one to reach for: near `large-v3`
+/// quality at a quarter of its size.
 const KNOWN_MODELS: &[KnownModel] = &[
     KnownModel {
         id: "tiny.en",
@@ -225,9 +231,41 @@ const KNOWN_MODELS: &[KnownModel] = &[
     KnownModel {
         id: "small",
         label: "Small (Multilingual)",
-        blurb: "Best quality offered, any language.",
+        blurb: "Solid captions, any language; a few times slower than Base.",
         approx_bytes: 487_601_967,
         sha256: "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
+        english_only: false,
+    },
+    KnownModel {
+        id: "medium",
+        label: "Medium (Multilingual)",
+        blurb: "Much better on dialects and names than Small; slow on a laptop - a few minutes per minute.",
+        approx_bytes: 1_533_763_059,
+        sha256: "6c14d5adee5f86394037b4e4e8b59f1673b6cee10e3cf0b11bbdbee79c156208",
+        english_only: false,
+    },
+    KnownModel {
+        id: "large-v3-turbo-q8_0",
+        label: "Large v3 Turbo (Q8, Multilingual)",
+        blurb: "The pick for Arabic dialects: near Large quality at 874 MB, and several times slower than Small.",
+        approx_bytes: 874_188_075,
+        sha256: "317eb69c11673c9de1e1f0d459b253999804ec71ac4c23c17ecf5fbe24e259a1",
+        english_only: false,
+    },
+    KnownModel {
+        id: "large-v3-turbo",
+        label: "Large v3 Turbo (Multilingual)",
+        blurb: "The same model unquantised: a little more accurate, 1.6 GB, more memory at work.",
+        approx_bytes: 1_624_555_275,
+        sha256: "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69",
+        english_only: false,
+    },
+    KnownModel {
+        id: "large-v3",
+        label: "Large v3 (Multilingual)",
+        blurb: "The most accurate and the slowest: 3 GB, about 4 GB of memory, and minutes per minute on a laptop CPU.",
+        approx_bytes: 3_095_033_483,
+        sha256: "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
         english_only: false,
     },
 ];

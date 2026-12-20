@@ -1119,8 +1119,10 @@ impl SettingsPane {
                             2
                         } else if model.id.starts_with("base") {
                             3
-                        } else {
+                        } else if model.id.starts_with("small") {
                             4
+                        } else {
+                            5
                         },
                         installed: model.downloaded,
                         active: chosen_transcriber.as_deref() == Some(model.id.as_str()),
