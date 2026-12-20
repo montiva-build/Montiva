@@ -163,6 +163,12 @@ file's licence is beside it in `src/crates/concat-text/fonts/`, as
 - **Emilys Candy**: The Emilys Candy Project Authors. OFL. See `fonts/LICENSE-EmilysCandy.txt`.
 - **Mystery Quest**: The Mystery Quest Project Authors. OFL. See `fonts/LICENSE-MysteryQuest.txt`.
 - **Zen Tokyo Zoo**: The Zen Tokyo Zoo Project Authors. OFL. See `fonts/LICENSE-ZenTokyoZoo.txt`.
+- **Cairo**: Copyright 2009 The Cairo Project Authors. OFL. See `fonts/LICENSE-Cairo.txt`.
+- **Rubik**: Copyright 2015 The Rubik Project Authors. OFL. See `fonts/LICENSE-Rubik.txt`.
+- **Amiri**: Copyright 2010-2022 The Amiri Project Authors. OFL. See `fonts/LICENSE-Amiri.txt`.
+- **Noto Kufi Arabic**: Copyright 2022 The Noto Project Authors. OFL. See `fonts/LICENSE-NotoKufiArabic.txt`.
+- **Lalezar**: Copyright 2015 The Lalezar Project Authors. OFL. See `fonts/LICENSE-Lalezar.txt`.
+- **Alexandria**: Copyright 2022 The Alexandria Project Authors. OFL. See `fonts/LICENSE-Alexandria.txt`.
 
 The Noto faces in `src/crates/concat-text/fonts/` are the fallback for the
 scripts the other faces do not draw, in the interface and in titles and

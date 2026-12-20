@@ -384,9 +384,11 @@ const BUNDLED: [&[u8]; 5] = [
 /// under Apache 2.0; the licences are beside the files in fonts/. Pixelify
 /// Sans and Google Sans Code are variable fonts, drawn at their default
 /// (regular) weight: fontdb sets no variation axes. Kosugi Maru carries
-/// Japanese, Secular One and Rubik Scribble Hebrew. The window registers the
+/// Japanese, Secular One and Rubik Scribble Hebrew; Cairo, Rubik, Amiri,
+/// Noto Kufi Arabic, Lalezar and Alexandria carry Arabic, for a title or a
+/// caption set in one of them on a machine that has none of them. The window registers the
 /// same bytes for its preset cards (concat's fonts.rs).
-pub const BASE_FONTS: [&[u8]; 41] = [
+pub const BASE_FONTS: [&[u8]; 52] = [
     include_bytes!("../fonts/Inter-Regular.ttf"),
     include_bytes!("../fonts/Inter-SemiBold.ttf"),
     include_bytes!("../fonts/Inter-Bold.ttf"),
@@ -428,6 +430,22 @@ pub const BASE_FONTS: [&[u8]; 41] = [
     include_bytes!("../fonts/EmilysCandy-Regular.ttf"),
     include_bytes!("../fonts/MysteryQuest-Regular.ttf"),
     include_bytes!("../fonts/ZenTokyoZoo-Regular.ttf"),
+    // The Arabic set: Cairo, Rubik, Amiri, Noto Kufi Arabic, Lalezar and
+    // Alexandria, at the weights a title uses, so an Arabic title or caption
+    // is set in the face its author picked on a machine that has none of
+    // them installed. Each is the Google Fonts release; the licence is
+    // beside the files in fonts/.
+    include_bytes!("../fonts/Cairo-Regular.ttf"),
+    include_bytes!("../fonts/Cairo-Bold.ttf"),
+    include_bytes!("../fonts/Rubik-Regular.ttf"),
+    include_bytes!("../fonts/Rubik-Bold.ttf"),
+    include_bytes!("../fonts/Amiri-Regular.ttf"),
+    include_bytes!("../fonts/Amiri-Bold.ttf"),
+    include_bytes!("../fonts/NotoKufiArabic-Regular.ttf"),
+    include_bytes!("../fonts/NotoKufiArabic-Bold.ttf"),
+    include_bytes!("../fonts/Lalezar-Regular.ttf"),
+    include_bytes!("../fonts/Alexandria-Regular.ttf"),
+    include_bytes!("../fonts/Alexandria-Bold.ttf"),
 ];
 
 /// Noto Sans CJK SC, cut to GB 2312, Big5 level 1, JIS X 0208, KS X 1001's
