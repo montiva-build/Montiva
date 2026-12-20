@@ -1,0 +1,16 @@
+format = 2
+
+[effect]
+id = "concat.crossfade"
+name = "Crossfade"
+version = 1
+kind = "transition"
+category = "Dissolve"
+order = 0
+aliases = ["xfade"]
+description = "One shot dissolving into the next, both held at their own exposure."
+
+[transition]
+fallback = "cross-fade"
+xfade = "fade"
+entry = "effect.wgsl"

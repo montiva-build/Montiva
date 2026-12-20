@@ -1,0 +1,26 @@
+format = 2
+
+[effect]
+id = "concat.black-noise"
+name = "Black Noise"
+version = 1
+kind = "effect"
+category = "Stylize"
+shelves = ["Retro & Film"]
+order = 42
+intensity = "amount"
+aliases = ["black-noise"]
+description = "Black-and-white speckle, dancing like a print gone bad."
+
+[[param]]
+key = "amount"
+label = "Amount"
+type = "int"
+min = 2
+max = 100
+default = 30
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"

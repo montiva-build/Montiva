@@ -1,0 +1,19 @@
+# Slow Zoom only scales, it does not recolour: a frame of one colour is that
+# colour however far in the picture has crept.
+
+[[probe]]
+name = "default, one colour"
+input = [0.8, 0.5, 0.3, 1]
+expect = [0.8, 0.5, 0.3, 1]
+
+[[probe]]
+name = "minimum, one colour"
+at = "min"
+input = [0.8, 0.5, 0.3, 1]
+expect = [0.8, 0.5, 0.3, 1]
+
+[[probe]]
+name = "maximum, one colour"
+at = "max"
+input = [0.8, 0.5, 0.3, 1]
+expect = [0.8, 0.5, 0.3, 1]

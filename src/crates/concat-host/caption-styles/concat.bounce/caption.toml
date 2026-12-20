@@ -1,0 +1,39 @@
+# Each word drops in and settles with a bounce as it is said, so a line
+# lands one word at a time rather than all at once.
+format = 1
+
+[caption]
+id = "concat.bounce"
+[caption.names]
+en = "Bounce"
+
+# The line its card shows, saying what the style does, by language.
+[caption.samples]
+ar = "كل كلمة\nتنزل وتستقر"
+de = "Jedes Wort\nfällt und federt"
+en = "Every word drops in\nand settles"
+es = "Cada palabra\ncae y rebota"
+fa = "هر کلمه\nمی‌افتد و می‌نشیند"
+fr = "Chaque mot tombe\net rebondit"
+id = "Setiap kata\njatuh dan memantul"
+it = "Ogni parola\ncade e rimbalza"
+pl = "Każde słowo\nspada i odbija"
+ru = "Каждое слово\nпадает и пружинит"
+tr = "Her kelime\ndüşüp yerleşiyor"
+
+[layout]
+chars_per_line = 30
+lines = 1
+max_seconds = 4.0
+
+[look]
+font_family = "Hanken Grotesk"
+font_weight = 800
+color = "#ffffff"
+outline = "#000000"
+outline_width = 0.005
+shadow = true
+
+[motion]
+kind = "bounce"
+seconds = 0.28

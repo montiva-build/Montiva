@@ -1,0 +1,26 @@
+format = 2
+
+[effect]
+id = "concat.swing"
+name = "Swing"
+version = 1
+kind = "effect"
+category = "Shake"
+shelves = ["Distortion & Glitch"]
+order = 9
+intensity = "amount"
+aliases = ["swing"]
+description = "The picture rocking to and fro, slowly, like a hanging sign."
+
+[[param]]
+key = "amount"
+label = "Amount"
+type = "int"
+min = 1
+max = 100
+default = 40
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"

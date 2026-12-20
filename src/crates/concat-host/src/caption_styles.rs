@@ -74,6 +74,7 @@ const BUILTIN_SOURCES: &[&str] = &[
     include_str!("../caption-styles/concat.flash/caption.toml"),
     include_str!("../caption-styles/concat.box/caption.toml"),
     include_str!("../caption-styles/concat.subtle/caption.toml"),
+    include_str!("../caption-styles/concat.bounce/caption.toml"),
 ];
 
 /// One caption style, ready to place captions in.

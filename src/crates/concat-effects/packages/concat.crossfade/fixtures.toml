@@ -1,0 +1,23 @@
+# A cut from one colour to another, and its middle pixel: the two mixed by
+# how far through the cut it is, in light, both at their own exposure.
+
+[[probe]]
+name = "default"
+input = [0.8, 0.5, 0.3, 1]
+to = [0.05, 0.15, 0.4, 1]
+progress = 0.37
+expect = [0.5225, 0.3705, 0.337, 1]
+
+[[probe]]
+name = "the start of the cut"
+input = [0.8, 0.5, 0.3, 1]
+to = [0.05, 0.15, 0.4, 1]
+progress = 0.0
+expect = [0.8, 0.5, 0.3, 1]
+
+[[probe]]
+name = "the end of the cut"
+input = [0.8, 0.5, 0.3, 1]
+to = [0.05, 0.15, 0.4, 1]
+progress = 1.0
+expect = [0.05, 0.15, 0.4, 1]

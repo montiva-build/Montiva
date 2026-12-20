@@ -1,0 +1,19 @@
+# Swing turns the picture about its middle, it does not recolour it: a frame
+# of one colour is that colour at every angle of the rock.
+
+[[probe]]
+name = "default, one colour"
+input = [0.8, 0.5, 0.3, 1]
+expect = [0.8, 0.5, 0.3, 1]
+
+[[probe]]
+name = "minimum, one colour"
+at = "min"
+input = [0.8, 0.5, 0.3, 1]
+expect = [0.8, 0.5, 0.3, 1]
+
+[[probe]]
+name = "maximum, one colour"
+at = "max"
+input = [0.8, 0.5, 0.3, 1]
+expect = [0.8, 0.5, 0.3, 1]

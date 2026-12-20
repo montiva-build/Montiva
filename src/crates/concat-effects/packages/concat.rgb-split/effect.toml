@@ -1,0 +1,26 @@
+format = 2
+
+[effect]
+id = "concat.rgb-split"
+name = "RGB Split"
+version = 1
+kind = "effect"
+category = "Stylize"
+shelves = ["Glitch"]
+order = 44
+intensity = "amount"
+aliases = ["rgb-split"]
+description = "The red and the blue pulled apart, as a bad tape pulls them."
+
+[[param]]
+key = "amount"
+label = "Amount"
+type = "int"
+min = 1
+max = 40
+default = 10
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"

@@ -1,0 +1,26 @@
+format = 2
+
+[effect]
+id = "concat.camera-shake"
+name = "Camera Shake"
+version = 1
+kind = "effect"
+category = "Shake"
+shelves = ["Distortion & Glitch"]
+order = 8
+intensity = "amount"
+aliases = ["camera-shake"]
+description = "A handheld jolt, a different one every frame."
+
+[[param]]
+key = "amount"
+label = "Amount"
+type = "int"
+min = 1
+max = 100
+default = 30
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"

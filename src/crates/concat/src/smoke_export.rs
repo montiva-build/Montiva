@@ -20,6 +20,9 @@ use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
+use concat_doc::commands::{Command, Cue};
+use concat_doc::model::CaptionLook;
+
 use crate::doc_view;
 use crate::host::Shell;
 use crate::panes::Msg;
@@ -38,7 +41,10 @@ enum Step {
     Make,
     /// The project is open: waiting for the clip to be probed into the bin.
     Place,
-    /// The clip is on its way to the timeline: Export once it is there.
+    /// The clip is on the timeline: the effects, transitions and captions
+    /// go on over it.
+    Style,
+    /// The scene is built: Export.
     Export,
     /// The export is running.
     Watch,
@@ -49,7 +55,8 @@ impl Step {
         match self {
             Step::Make => "the project to open",
             Step::Place => "the clip to reach the bin",
-            Step::Export => "the clip to reach the timeline",
+            Step::Style => "the clip to reach the timeline",
+            Step::Export => "the scene to be built",
             Step::Watch => "the export to end",
         }
     }
@@ -91,9 +98,13 @@ pub(crate) fn drive(clip: PathBuf) -> slint::Timer {
                             studio.media.selected.clear();
                             studio.media.selected.insert(id);
                             studio.handle(Msg::Media(MediaMsg::AddSelectedAtPlayhead));
-                            Step::Export
+                            Step::Style
                         })
                     }
+                    Step::Style => (!doc_view::items(studio.doc()).is_empty()).then(|| {
+                        style_scene(&mut studio);
+                        Step::Export
+                    }),
                     Step::Export => (!doc_view::items(studio.doc()).is_empty()).then(|| {
                         studio.handle(Msg::Export(ExportMsg::Open));
                         studio.handle(Msg::Export(ExportMsg::Start));
@@ -154,6 +165,78 @@ pub(crate) fn drive(clip: PathBuf) -> slint::Timer {
         },
     );
     timer
+}
+
+/// The effect and transition packages the run lays over the clip, each by
+/// the message a card dragged out of the library sends: a package whose
+/// manifest or shader the window cannot take fails the run here, in the
+/// log, rather than in someone's export.
+const LAID_DOWN: [(&str, &str, &str); 6] = [
+    ("filter", "concat.black-noise", "Black Noise"),
+    ("filter", "concat.rgb-split", "RGB Split"),
+    ("filter", "concat.camera-shake", "Camera Shake"),
+    ("filter", "concat.swing", "Swing"),
+    ("filter", "concat.slow-zoom", "Slow Zoom"),
+    ("transition", "concat.crossfade", "Crossfade"),
+];
+
+/// The scene the export proves: the added packages on the clip, and an
+/// imported caption track that a caption style is then picked for.
+///
+/// The captions are placed the way an SRT import places them - one command,
+/// one lane, a look of its own - and the style is picked with that track on
+/// the timeline. Every cue of it must come out in the picked style, which is
+/// what a pick that only remembered itself never did: the run fails, naming
+/// the count, if any cue is left in the look it was imported in.
+fn style_scene(studio: &mut crate::studio::Studio) {
+    for (sort, id, label) in LAID_DOWN {
+        studio.place_at_playhead(&format!("{sort}:{id}:{label}"));
+    }
+    let dirs = &studio.host.dirs;
+    let Some(classic) = concat_host::caption_styles::find(dirs, "concat.classic") else {
+        fail("the Classic caption style is not installed");
+    };
+    let Some(bounce) = concat_host::caption_styles::find(dirs, "concat.bounce") else {
+        fail("the Bounce caption style is not installed");
+    };
+    let cue = |start: f64, words: &str| Cue {
+        start: doc_view::tick(start),
+        len: doc_view::len(2.0),
+        words: words.to_owned(),
+        times: Vec::new(),
+        heard: None,
+    };
+    let _ = studio.apply(Command::PlaceCaptions {
+        cues: vec![cue(0.5, "first line"), cue(3.0, "second line")],
+        look: CaptionLook::of(&classic.title(0.09), 0.3),
+        lane: None,
+    });
+    studio.apply_caption_style("concat.bounce");
+    let want = bounce.title(0.09).font_weight;
+    let (mut cues, mut styled) = (0usize, 0usize);
+    for lane in doc_view::lanes(studio.doc()) {
+        if doc_view::lane(studio.doc(), lane).is_none_or(|lane| lane.captions.is_none()) {
+            continue;
+        }
+        for (_, item) in doc_view::on_lane(studio.doc(), lane) {
+            let Some(title) = doc_view::title(item) else {
+                continue;
+            };
+            cues += 1;
+            if title.font_weight == want {
+                styled += 1;
+            }
+        }
+    }
+    if cues == 0 {
+        fail("the captions the run placed are on no caption lane");
+    }
+    if styled != cues {
+        fail(&format!(
+            "the picked caption style reached {styled} of the {cues} cues of the imported track"
+        ));
+    }
+    log::info!("smoke: the picked caption style reached all {cues} cues of the imported track");
 }
 
 /// Ends the run as failed, with the reason in the log.

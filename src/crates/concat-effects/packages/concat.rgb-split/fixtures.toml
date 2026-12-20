@@ -1,0 +1,20 @@
+# RGB Split moves the channels, it does not change them: a picture of one
+# colour is the same picture however far the red and the blue are pulled
+# apart. What the probes pin is that, and that the green is left alone.
+
+[[probe]]
+name = "default, one colour"
+input = [0.8, 0.5, 0.3, 1]
+expect = [0.8, 0.5, 0.3, 1]
+
+[[probe]]
+name = "minimum, one colour"
+at = "min"
+input = [0.8, 0.5, 0.3, 1]
+expect = [0.8, 0.5, 0.3, 1]
+
+[[probe]]
+name = "maximum, one colour"
+at = "max"
+input = [0.8, 0.5, 0.3, 1]
+expect = [0.8, 0.5, 0.3, 1]
