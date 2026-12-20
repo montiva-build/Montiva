@@ -1,0 +1,49 @@
+name: Publish Montiva
+
+# Takes the Windows bundle "Build app" just built and publishes it as a
+# release, so the installer has a plain link that needs no sign-in.
+#
+# This is a rebrand of Concat (AGPL-3.0-or-later): every release's notes
+# point at this repository for the complete corresponding source, which is
+# what the licence asks for when the binary is handed to anyone.
+
+on:
+  workflow_run:
+    workflows: ["Build app"]
+    types: [completed]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-22.04
+    steps:
+      - name: The bundle that run built
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish it
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="montiva-$(date -u +%Y%m%d-%H%M)"
+          mapfile -t files < <(find dist -type f \( -name '*.exe' -o -name '*.msi' \) | sort)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "no installer in the artifact"; find dist -maxdepth 3 | head -40; exit 1
+          fi
+          printf '%s\n' "${files[@]}"
+          gh release create "$tag" "${files[@]}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Montiva $tag" \
+            --notes "Montiva for Windows, built from this repository's \`montiva\` branch.
+
+          A rebrand of [Concat](https://github.com/jub0t/Concat) 0.2.14: the product name, the window title, the icon, the installer and the interface's own words, plus six Arabic faces bundled with the app. Nothing else is changed.
+
+          Concat is AGPL-3.0-or-later. The complete corresponding source is this repository, branch \`montiva\`, which is where this binary was built from."
