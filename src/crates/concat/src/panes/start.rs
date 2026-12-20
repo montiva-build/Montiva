@@ -234,8 +234,8 @@ fn default_location() -> String {
 /// and on Linux it is called what the desktop's language calls it.
 fn location_on(desktop: Option<PathBuf>, home: impl Fn(&str) -> String) -> String {
     desktop
-        .map(|desktop| desktop.join("Concat").to_string_lossy().into_owned())
-        .unwrap_or_else(|| home("Desktop/Concat"))
+        .map(|desktop| desktop.join("Montiva").to_string_lossy().into_owned())
+        .unwrap_or_else(|| home("Desktop/Montiva"))
 }
 
 /// What a project is called before anyone names it, in the interface's
@@ -676,9 +676,9 @@ mod tests {
         let home = |name: &str| format!("/home/{name}");
         assert_eq!(
             PathBuf::from(location_on(Some(PathBuf::from("/desk")), home)),
-            Path::new("/desk").join("Concat")
+            Path::new("/desk").join("Montiva")
         );
-        assert_eq!(location_on(None, home), "/home/Desktop/Concat");
+        assert_eq!(location_on(None, home), "/home/Desktop/Montiva");
     }
 
     /// The next untitled name skips every folder already there, and starts

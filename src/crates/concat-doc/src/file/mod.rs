@@ -214,11 +214,11 @@ pub enum Refused {
 impl fmt::Display for Refused {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Refused::NotText => f.write_str("this is not a Concat project: it is not text"),
+            Refused::NotText => f.write_str("this is not a Montiva project: it is not text"),
             Refused::NotJson(why) => write!(f, "this project's file is damaged: {why}"),
-            Refused::NotAProject => f.write_str("this is not a Concat project"),
+            Refused::NotAProject => f.write_str("this is not a Montiva project"),
             Refused::Earlier => f.write_str(
-                "this project was saved by an earlier Concat, whose projects this one does not open",
+                "this project was saved by an earlier Montiva, whose projects this one does not open",
             ),
             Refused::Later(edition) => write!(
                 f,
@@ -229,7 +229,7 @@ impl fmt::Display for Refused {
                 let names: Vec<String> = features.iter().map(|f| format!("\"{f}\"")).collect();
                 write!(
                     f,
-                    "this project needs a later Concat: it uses {}, which this one does not have",
+                    "this project needs a later Montiva: it uses {}, which this one does not have",
                     names.join(" and ")
                 )
             }

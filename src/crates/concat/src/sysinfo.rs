@@ -5,6 +5,10 @@
 
 use crate::i18n::{t, tf};
 
+/// What this build of the editor is called. One place, so a row of
+/// Settings > About cannot say one name while the window says another.
+pub const PRODUCT_NAME: &str = "Montiva";
+
 pub fn os_description() -> String {
     #[cfg(target_os = "macos")]
     {
@@ -80,7 +84,7 @@ pub fn system_facts() -> Vec<(String, String)> {
     let mut facts = vec![
         (
             t("sysinfo.application"),
-            format!("Concat {}", env!("CARGO_PKG_VERSION")),
+            format!("{} {}", PRODUCT_NAME, env!("CARGO_PKG_VERSION")),
         ),
         (
             t("sysinfo.build"),
@@ -100,7 +104,7 @@ pub fn system_facts() -> Vec<(String, String)> {
         ),
         (
             t("sysinfo.engine"),
-            format!("concat-engine · FFmpeg {}", concat_media::linked_version()),
+            format!("montiva-engine · FFmpeg {}", concat_media::linked_version()),
         ),
         (t("sysinfo.operatingSystem"), os_description()),
         (
