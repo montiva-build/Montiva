@@ -182,11 +182,16 @@ struct KnownModel {
 /// [`UPSTREAM_COMMIT`], whose digests are pinned below.
 ///
 /// The sizes past `small` are for what `small` cannot hear: a dialect, a
-/// name, a language whisper's small models confuse. They cost what they
-/// cost - `large-v3` is 3 GB and minutes per minute of sound on a laptop's
-/// CPU - and each one's line says so rather than leaving the download to
-/// find out. The quantised Turbo is the one to reach for: near `large-v3`
-/// quality at a quarter of its size.
+/// name, a language whisper's small models confuse. They are all
+/// `large-v3`'s family, and `medium` is not among them: it is bigger than
+/// the quantised Turbo, slower than it, and less accurate, so it wins
+/// nothing on a laptop.
+///
+/// The Turbo is the one to reach for - four decoder layers against
+/// `large-v3`'s thirty-two, so several times the speed at close to its
+/// accuracy - and its quantised form is 874 MB. `large-v3` itself is here
+/// for a machine that can carry it, and its line says plainly that a
+/// laptop cannot.
 const KNOWN_MODELS: &[KnownModel] = &[
     KnownModel {
         id: "tiny.en",
@@ -237,17 +242,9 @@ const KNOWN_MODELS: &[KnownModel] = &[
         english_only: false,
     },
     KnownModel {
-        id: "medium",
-        label: "Medium (Multilingual)",
-        blurb: "Much better on dialects and names than Small; slow on a laptop - a few minutes per minute.",
-        approx_bytes: 1_533_763_059,
-        sha256: "6c14d5adee5f86394037b4e4e8b59f1673b6cee10e3cf0b11bbdbee79c156208",
-        english_only: false,
-    },
-    KnownModel {
         id: "large-v3-turbo-q8_0",
         label: "Large v3 Turbo (Q8, Multilingual)",
-        blurb: "The pick for Arabic dialects: near Large quality at 874 MB, and several times slower than Small.",
+        blurb: "The pick for Arabic dialects on a laptop: near Large accuracy at 874 MB, several times slower than Small.",
         approx_bytes: 874_188_075,
         sha256: "317eb69c11673c9de1e1f0d459b253999804ec71ac4c23c17ecf5fbe24e259a1",
         english_only: false,
@@ -255,7 +252,7 @@ const KNOWN_MODELS: &[KnownModel] = &[
     KnownModel {
         id: "large-v3-turbo",
         label: "Large v3 Turbo (Multilingual)",
-        blurb: "The same model unquantised: a little more accurate, 1.6 GB, more memory at work.",
+        blurb: "The same Turbo unquantised: a little more accurate, 1.6 GB, about 3 GB of memory at work.",
         approx_bytes: 1_624_555_275,
         sha256: "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69",
         english_only: false,
@@ -263,7 +260,7 @@ const KNOWN_MODELS: &[KnownModel] = &[
     KnownModel {
         id: "large-v3",
         label: "Large v3 (Multilingual)",
-        blurb: "The most accurate and the slowest: 3 GB, about 4 GB of memory, and minutes per minute on a laptop CPU.",
+        blurb: "The most accurate, and not for a laptop: 3 GB, about 5 GB of memory, and slower than watching the video on CPU.",
         approx_bytes: 3_095_033_483,
         sha256: "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
         english_only: false,
