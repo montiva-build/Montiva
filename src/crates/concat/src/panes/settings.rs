@@ -1112,7 +1112,21 @@ impl SettingsPane {
                         note: if fast {
                             t("settings.fastCaptionsModelNote")
                         } else {
-                            model.blurb.clone()
+                            // What it wants in memory, against what this
+                            // machine has: a model that takes a quarter of
+                            // the RAM is a different thing on an 8 GB
+                            // laptop with a project open than on a desktop,
+                            // and the row says so rather than leaving it to
+                            // the transcription to be slow.
+                            let memory = concat_host::memory::total();
+                            match memory {
+                                Some(total) if model.working_bytes * 4 > total => format!(
+                                    "{} Needs about {:.1} GB of memory at work, a quarter or more of this machine's.",
+                                    model.blurb,
+                                    model.working_bytes as f64 / 1_000_000_000.0
+                                ),
+                                _ => model.blurb.clone(),
+                            }
                         },
                         megabytes: model.size_bytes as f32 / 1_000_000.0,
                         accuracy: if model.id.starts_with("tiny") {

@@ -170,6 +170,11 @@ struct KnownModel {
     /// One line for the settings row: what this size trades away.
     blurb: &'static str,
     approx_bytes: u64,
+    /// What the model wants in memory while it is transcribing, near
+    /// enough: its weights, plus whisper's own working buffers. A person
+    /// with the editor open on an 8 GB laptop has less than the machine's
+    /// total to give it, which is what the settings row says.
+    working_bytes: u64,
     /// What the finished file must hash to; a download with nothing to
     /// check against is refused. See [`concat_host::models`].
     sha256: &'static str,
@@ -198,6 +203,7 @@ const KNOWN_MODELS: &[KnownModel] = &[
         label: "Tiny (English)",
         blurb: "Fastest draft. Rough on names and punctuation.",
         approx_bytes: 77_704_715,
+        working_bytes: 180_000_000,
         sha256: "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f",
         english_only: true,
     },
@@ -206,6 +212,7 @@ const KNOWN_MODELS: &[KnownModel] = &[
         label: "Tiny (Multilingual)",
         blurb: "Fastest draft, any language.",
         approx_bytes: 77_691_713,
+        working_bytes: 180_000_000,
         sha256: "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21",
         english_only: false,
     },
@@ -214,6 +221,7 @@ const KNOWN_MODELS: &[KnownModel] = &[
         label: "Base (English)",
         blurb: "The sweet spot: solid captions at ~10x realtime.",
         approx_bytes: 147_964_211,
+        working_bytes: 320_000_000,
         sha256: "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002",
         english_only: true,
     },
@@ -222,6 +230,7 @@ const KNOWN_MODELS: &[KnownModel] = &[
         label: "Base (Multilingual)",
         blurb: "Solid captions, any language.",
         approx_bytes: 147_951_465,
+        working_bytes: 320_000_000,
         sha256: "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe",
         english_only: false,
     },
@@ -230,38 +239,43 @@ const KNOWN_MODELS: &[KnownModel] = &[
         label: "Small (English)",
         blurb: "Noticeably better wording; a few times slower.",
         approx_bytes: 487_614_201,
+        working_bytes: 800_000_000,
         sha256: "c6138d6d58ecc8322097e0f987c32f1be8bb0a18532a3f88f734d1bbf9c41e5d",
         english_only: true,
     },
     KnownModel {
         id: "small",
         label: "Small (Multilingual)",
-        blurb: "Solid captions, any language; a few times slower than Base.",
+        blurb: "The sensible everyday choice on a laptop: solid captions, any language, a few times slower than Base.",
         approx_bytes: 487_601_967,
+        working_bytes: 800_000_000,
         sha256: "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
         english_only: false,
     },
     KnownModel {
         id: "large-v3-turbo-q8_0",
         label: "Large v3 Turbo (Q8, Multilingual)",
-        blurb: "The pick for Arabic dialects on a laptop: near Large accuracy at 874 MB, several times slower than Small.",
+        blurb: "For trying, not every day on a laptop: near Large accuracy at 874 MB, and slower than Small on a four-core.",
         approx_bytes: 874_188_075,
+        working_bytes: 1_400_000_000,
         sha256: "317eb69c11673c9de1e1f0d459b253999804ec71ac4c23c17ecf5fbe24e259a1",
         english_only: false,
     },
     KnownModel {
         id: "large-v3-turbo",
         label: "Large v3 Turbo (Multilingual)",
-        blurb: "The same Turbo unquantised: a little more accurate, 1.6 GB, about 3 GB of memory at work.",
+        blurb: "The same Turbo at full precision: a little more accurate, and near 3 GB of memory at work - more than an 8 GB laptop has to spare with a project open.",
         approx_bytes: 1_624_555_275,
+        working_bytes: 2_900_000_000,
         sha256: "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69",
         english_only: false,
     },
     KnownModel {
         id: "large-v3",
         label: "Large v3 (Multilingual)",
-        blurb: "The most accurate, and not for a laptop: 3 GB, about 5 GB of memory, and slower than watching the video on CPU.",
+        blurb: "Not for a laptop: 3 GB on disk and near 5 GB of memory at work, and slower than watching the video.",
         approx_bytes: 3_095_033_483,
+        working_bytes: 4_800_000_000,
         sha256: "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
         english_only: false,
     },
@@ -889,6 +903,9 @@ pub struct ModelStatus {
     pub english_only: bool,
     /// Approximate download size in bytes, for display.
     pub size_bytes: u64,
+    /// Approximate memory the model wants while transcribing, for a row
+    /// that says what it costs a machine rather than only what it weighs.
+    pub working_bytes: u64,
     /// Whether the file is on disk.
     pub downloaded: bool,
 }
@@ -1048,6 +1065,7 @@ impl Transcriber {
                     blurb: model.blurb.to_owned(),
                     english_only: model.english_only,
                     size_bytes: model.approx_bytes,
+                    working_bytes: model.working_bytes,
                     downloaded: dir.join(format!("ggml-{}.bin", model.id)).is_file(),
                 })
                 .chain(fast_model_status(dirs))
@@ -1635,6 +1653,7 @@ fn fast_model_status(dirs: &AppDirs) -> Option<ModelStatus> {
                 .to_owned(),
             english_only: false,
             size_bytes: crate::parakeet::BYTES,
+            working_bytes: 700_000_000,
             downloaded: crate::parakeet::installed(dirs),
         })
     }
