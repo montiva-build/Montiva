@@ -417,6 +417,74 @@ impl Studio {
         self.apply_within(&key, command);
         self.last_commit = Some((key, now));
     }
+
+    // ── caption styles ──
+
+    /// Sets a caption style on the captions already on the timeline, the
+    /// way a style picked with a caption track selected should: every
+    /// caption of that lane restyled as one undo step, exactly as the
+    /// style's own look would restyle a manual text clip. Remembering the
+    /// pick for captions placed later is the caller's; this is what makes
+    /// it show on the captions that are already there - an imported SRT
+    /// track included, which nothing else reaches.
+    pub fn apply_caption_style(&mut self, id: &str) {
+        let Some(package) = concat_host::caption_styles::find(&self.host.dirs, id) else {
+            return;
+        };
+        let mut commands = Vec::new();
+        for lane in caption_style_lanes(self.doc(), &self.selection) {
+            let Some(current) = doc_view::lane(self.doc(), lane).and_then(|lane| lane.captions.clone())
+            else {
+                continue;
+            };
+            // The lane keeps its size and its place; only the look changes,
+            // so a pick never moves a caption that was put where it was
+            // wanted.
+            let look =
+                model::CaptionLook::of(&package.title(current.title.font_size), current.offset_y);
+            if look != current {
+                commands.push(Command::SetCaptionLook {
+                    lane,
+                    look: Some(look),
+                });
+            }
+        }
+        match commands.len() {
+            0 => {}
+            1 => {
+                self.apply(commands.remove(0));
+            }
+            _ => {
+                self.apply(Command::Batch { commands });
+            }
+        }
+    }
+}
+
+/// The caption lanes a picked style goes to, given what is selected: the
+/// lane of a selected caption; else - with nothing selected - every
+/// caption lane the project has, so a look picked for the project's
+/// captions shows on all of them.
+///
+/// A selection of clips that are not captions gives none: a pick goes to
+/// no lane rather than to a lane the person was not working on.
+pub(super) fn caption_style_lanes(
+    doc: &model::Model,
+    selection: &[String],
+) -> Vec<model::LaneId> {
+    let captions: Vec<model::LaneId> = doc_view::lanes(doc)
+        .into_iter()
+        .filter(|lane| doc_view::lane(doc, *lane).is_some_and(|lane| lane.captions.is_some()))
+        .collect();
+    let Some(first) = selection.first() else {
+        return captions;
+    };
+    let lane = doc_view::parse::<ItemId>(first)
+        .and_then(|item| doc_view::item(doc, item))
+        .map(|clip| clip.lane);
+    lane.filter(|lane| captions.contains(lane))
+        .into_iter()
+        .collect()
 }
 
 /// A caption lane's look after an edit to the clips `ids`, as `echo` has

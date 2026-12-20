@@ -1920,6 +1920,12 @@ fn start(project: Option<std::path::PathBuf>, smoke: Smoke) -> Result<(), slint:
         .on_picked(on_window!(|state, id: SharedString| {
             state.prefs.caption_look = Some(id.to_string());
             state.prefs.save(&state.host.dirs);
+            // Remembering the pick only set the style of captions placed
+            // later. It now lands on the captions already on the timeline
+            // too: a style picked with an imported caption track selected
+            // restyles every one of its cues at once, as it does a manual
+            // text clip.
+            state.apply_caption_style(id.as_str());
         }));
     app.global::<Meters>().on_clip_cleared({
         let weak = app.as_weak();

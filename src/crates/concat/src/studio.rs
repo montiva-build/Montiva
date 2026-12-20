@@ -3317,6 +3317,80 @@ mod tests {
         (bench, id, clip)
     }
 
+    /// A style picked with an imported caption track selected lands on
+    /// that lane, every cue of it as one edit; with nothing selected it
+    /// lands on every caption lane the project has; a pick made with a
+    /// video clip selected lands on no caption lane at all.
+    #[test]
+    fn a_picked_caption_style_finds_the_caption_lanes() {
+        use concat_doc::commands::Cue;
+        use concat_doc::model::{CaptionLook, LaneId};
+        let mut bench = Bench::new();
+        let main = bench.main_lane();
+        let media = bench.add_media("take", MediaKind::Video, 10.0);
+        let clip = bench.add_clip(media, main, 0.0);
+        let cue = |start: f64, words: &str| Cue {
+            start: doc_view::tick(start),
+            len: doc_view::len(1.5),
+            words: words.to_owned(),
+            times: Vec::new(),
+            heard: None,
+        };
+        let place = |bench: &mut Bench, cues: Vec<Cue>| -> LaneId {
+            bench
+                .apply(&Command::PlaceCaptions {
+                    cues,
+                    look: CaptionLook::default(),
+                    lane: None,
+                })
+                .created
+                .and_then(|id| id.typed::<LaneId>())
+                .expect("the caption lane")
+        };
+        let cues = |bench: &Bench, lane: LaneId| -> Vec<String> {
+            doc_view::on_lane(bench.doc(), lane)
+                .map(|(id, _)| id.to_string())
+                .collect()
+        };
+        let lanes = |bench: &Bench, selection: &[String]| {
+            let mut found = super::text::caption_style_lanes(bench.doc(), selection);
+            found.sort();
+            found
+        };
+        let lane = place(&mut bench, vec![cue(0.5, "first"), cue(2.0, "second")]);
+        let imported = cues(&bench, lane);
+        assert_eq!(imported.len(), 2, "the imported cues are on the lane");
+        assert_eq!(
+            lanes(&bench, &imported[..1]),
+            vec![lane],
+            "a selected cue's lane is the one a style goes to"
+        );
+        assert_eq!(
+            lanes(&bench, &[]),
+            vec![lane],
+            "with nothing selected the project's caption lanes take it"
+        );
+        assert_eq!(
+            lanes(&bench, &[clip.to_string()]),
+            Vec::<LaneId>::new(),
+            "a video clip is not a caption"
+        );
+        let second = place(&mut bench, vec![cue(5.0, "third")]);
+        assert_ne!(second, lane, "another import makes another caption lane");
+        let mut both = vec![lane, second];
+        both.sort();
+        assert_eq!(
+            lanes(&bench, &[]),
+            both,
+            "no selection: every caption lane takes the style"
+        );
+        assert_eq!(
+            lanes(&bench, &cues(&bench, second)[..1]),
+            vec![second],
+            "a selected cue of the second track restyles only that track"
+        );
+    }
+
     /// The inspector writes its Voice isolation into the echo, and the
     /// commit is the difference between the echo and the document: a
     /// difference with no command would drop the choice, and the
