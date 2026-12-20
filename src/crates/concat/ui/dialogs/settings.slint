@@ -1675,8 +1675,9 @@ export component SettingsDialog inherits Sheet {
                 }
             }
 
-            // The Version page: which release this is, whether a newer one
-            // is out, and any release from 0.2.5 on put in this one's place.
+            // The Version page: which release this is, and nothing else.
+            // Montiva's build reads no release list and offers no newer
+            // version, so there is no update to show and nothing to switch to.
             if root.data.tab == 6: VerticalLayout {
                 DialogSection {
                     ruled: false;
@@ -1693,84 +1694,6 @@ export component SettingsDialog inherits Sheet {
                             font-weight: Theme.weight-title;
                         }
 
-                        Text {
-                            text: root.data.update-status;
-                            color: Theme.fg-muted;
-                            font-size: Theme.fs-prose;
-                            wrap: word-wrap;
-                        }
-
-                        HorizontalLayout {
-                            alignment: start;
-
-                            Button {
-                                label: root.data.checking
-                                    ? I18n.t("settings.checkingForUpdates")
-                                    : I18n.t("settings.checkForUpdates");
-                                enabled: !root.data.checking;
-                                clicked => { root.check-updates(); }
-                            }
-                        }
-                    }
-                }
-
-                DialogSection {
-
-                    ruled: false;
-                    title: I18n.t("settings.switchVersion");
-                    hint: I18n.t("settings.switchVersionNote");
-
-                    VerticalLayout {
-                        spacing: 8px;
-
-                        HorizontalLayout {
-                            spacing: 8px;
-
-                            Select {
-                                horizontal-stretch: 1;
-                                options: root.versions;
-                                details: root.version-details;
-                                current: root.data.version-choice;
-                                placeholder: I18n.t("settings.noReleasesYet");
-                                enabled: root.versions.length > 0 && !root.data.installing;
-                                changed(index) => { root.version-chosen(index); }
-                            }
-
-                            if !root.data.installing: Button {
-                                label: I18n.t("settings.install");
-                                glyph: Glyph.import;
-                                primary: true;
-                                enabled: root.data.can-install;
-                                clicked => { root.install-version(); }
-                            }
-
-                            if root.data.installing: Button {
-                                label: I18n.t("common.cancel");
-                                glyph: Glyph.close;
-                                ghost: true;
-                                clicked => { root.install-cancel(); }
-                            }
-                        }
-
-                        if root.data.install-note != "": Text {
-                            text: root.data.install-note;
-                            color: Theme.fg-muted;
-                            font-size: Theme.fs-prose;
-                            wrap: word-wrap;
-                        }
-
-                        if root.data.installing: VerticalLayout {
-                            spacing: 6px;
-
-                            Progress { value: root.data.install-progress; }
-
-                            Text {
-                                text: root.data.install-transferred;
-                                color: Theme.fg-muted;
-                                font-family: Theme.font-technical;
-                                font-size: Theme.fs-sm;
-                            }
-                        }
                     }
                 }
             }

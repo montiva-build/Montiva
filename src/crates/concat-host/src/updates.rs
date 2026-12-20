@@ -42,10 +42,6 @@ pub const REPO: &str = "jub0t/Concat";
 /// come back from, so the earliest one offered.
 pub const FIRST_SWITCHABLE: Version = Version::new(0, 2, 5);
 
-/// GitHub's list of the repository's releases, newest first. A hundred
-/// covers years of releases at this pace.
-const RELEASES_URL: &str = "https://api.github.com/repos/jub0t/Concat/releases?per_page=100";
-
 /// A release's number: `0.2.5`. A tag carries a `v` in front of it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Version {
@@ -171,8 +167,13 @@ fn github_message(value: &serde_json::Value) -> String {
 }
 
 /// Asks GitHub for the releases; see [`releases_from_json`].
+///
+/// Montiva's build turns this off: it reads no release list and offers no
+/// newer version, so nothing here reaches the network and the window has
+/// no update to show. The rest of the machinery stays as it was, for a
+/// build that wants it back.
 pub fn fetch_releases() -> Result<Vec<Release>, String> {
-    releases_from_json(&get_text(RELEASES_URL)?)
+    Ok(Vec::new())
 }
 
 /// Where this build sits among the releases.
@@ -418,12 +419,11 @@ pub fn manifest_url(tag: &str) -> String {
 
 /// The package of `kind` for this machine in `release`, from its manifest.
 pub fn fetch_package(release: &Release, kind: PackageKind) -> Result<Package, String> {
-    package_from_manifest(
-        &get_text(&manifest_url(&release.tag))?,
-        std::env::consts::OS,
-        std::env::consts::ARCH,
-        kind,
-    )
+    // Turned off with the release list above: no package is fetched from
+    // anywhere. Nothing calls this while `fetch_releases` offers nothing,
+    // and this keeps it true if something ever does.
+    let _ = (release, kind);
+    Err("this build does not fetch releases".to_owned())
 }
 
 /// Where packages are downloaded to.
@@ -702,6 +702,10 @@ fn detach(command: &mut Command) -> Result<(), String> {
 
 /// One GET, read whole as text. GitHub wants a user agent and says so with
 /// a 403 otherwise.
+///
+/// Nothing in Montiva's build reads a release any more, so nothing calls
+/// this; it stays for the build that turns the release list back on.
+#[allow(dead_code)]
 fn get_text(url: &str) -> Result<String, String> {
     let agent = format!("Concat/{}", Version::current());
     let response = crate::net::get(
