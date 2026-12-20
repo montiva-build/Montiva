@@ -1174,6 +1174,9 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           $name = "Concat-$env:VERSION-windows-${{ matrix.arch }}"
+          # The installers carry the product name; the folder they are made
+          # from keeps the project's, as every other step names it.
+          $base = "Montiva-$env:VERSION-windows-${{ matrix.arch }}"
           function Sign($file) {
             if (-not $env:SIGNING_THUMBPRINT) { return }
             & $env:SIGNTOOL sign /sha1 $env:SIGNING_THUMBPRINT /s My /fd SHA256 `
@@ -1192,18 +1195,18 @@ jobs:
           & $iscc "/DVersion=$env:VERSION" "/DArch=${{ matrix.inno }}" "/DSuffix=${{ matrix.arch }}" `
             "/DStage=$PWD\stage\$name" "/DOut=$PWD\stage" assets\windows\concat.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed with $LASTEXITCODE" }
-          if (-not (Test-Path "stage\$name-setup.exe")) { throw "stage\$name-setup.exe is not there" }
-          Sign "stage\$name-setup.exe"
+          if (-not (Test-Path "stage\$base-setup.exe")) { throw "stage\$base-setup.exe is not there" }
+          Sign "stage\$base-setup.exe"
           # And the .msi, with WiX, for the machines an administrator
           # deploys to. See assets/windows/concat.wxs.
           dotnet tool install --global wix --version $env:WIX_VERSION | Out-Null
           # No .wixpdb: everything in stage/ is published, and a debug
           # database for the installer is nothing a release should carry.
           wix build -arch ${{ matrix.wix }} -pdbtype none "-d" "Version=$env:VERSION" "-d" "Root=$PWD" "-d" "Stage=$PWD\stage\$name" `
-            -o "stage\$name.msi" assets\windows\concat.wxs
+            -o "stage\$base.msi" assets\windows\concat.wxs
           if ($LASTEXITCODE -ne 0) { throw "WiX failed with $LASTEXITCODE" }
-          if (-not (Test-Path "stage\$name.msi")) { throw "stage\$name.msi is not there" }
-          Sign "stage\$name.msi"
+          if (-not (Test-Path "stage\$base.msi")) { throw "stage\$base.msi is not there" }
+          Sign "stage\$base.msi"
           # The folder itself is not published: the two installers are.
           Remove-Item -Recurse -Force "stage\$name"
 
