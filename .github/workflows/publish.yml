@@ -34,7 +34,10 @@ jobs:
         run: |
           set -euo pipefail
           tag="montiva-$(date -u +%Y%m%d-%H%M)"
-          mapfile -t files < <(find dist -type f \( -name '*.exe' -o -name '*.msi' \) | sort)
+          # The installers, and the export the smoke run kept beside them:
+          # the one picture of what the build actually draws, so a change to
+          # a caption or an effect can be looked at rather than assumed.
+          mapfile -t files < <(find dist -type f \( -name '*.exe' -o -name '*.msi' -o -name '*.mp4' \) | sort)
           if [ "${#files[@]}" -eq 0 ]; then
             echo "no installer in the artifact"; find dist -maxdepth 3 | head -40; exit 1
           fi
