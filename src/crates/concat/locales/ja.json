@@ -1166,6 +1166,8 @@
   "sysinfo.processor": "プロセッサ",
   "sysinfo.renderer": "レンダラー",
   "sysinfo.toolchain": "ツールチェーン",
+  "textPanel.appliedStyleToCaptions": "{0} 件の字幕に適用しました",
+  "textPanel.applyStyleToEveryCaption": "すべての字幕に適用",
   "textPanel.background": "背景",
   "textPanel.backgroundColor": "背景色",
   "textPanel.backgroundOpacity": "背景の不透明度",

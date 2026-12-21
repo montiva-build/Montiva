@@ -1178,7 +1178,7 @@ const MOST_SUBTITLES: u64 = 16 * 1024 * 1024;
 /// The cues in the subtitle file at `path`, whatever encoding it was saved
 /// in (see `srt::decode`); the system's error when it will not read, and a
 /// file larger than [`MOST_SUBTITLES`] is one too large.
-fn read_subtitles(path: &Path) -> std::io::Result<Vec<srt::Cue>> {
+pub(crate) fn read_subtitles(path: &Path) -> std::io::Result<Vec<srt::Cue>> {
     use std::io::Read;
     let file = std::fs::File::open(path)?;
     let too_large = || std::io::Error::from(std::io::ErrorKind::FileTooLarge);
@@ -1236,7 +1236,7 @@ fn export_cues(studio: &Studio) -> Option<(ExportLane, Vec<srt::Cue>)> {
 /// on the top lane when it is empty and shown and on a new caption lane
 /// otherwise, each at its own time and as long as the file says. None
 /// when no cue has words.
-fn srt_commands(cues: Vec<srt::Cue>, look: (f64, f64), base: Option<&Title>) -> Vec<Command> {
+pub(crate) fn srt_commands(cues: Vec<srt::Cue>, look: (f64, f64), base: Option<&Title>) -> Vec<Command> {
     place_captions(concat_host::srt::to_captions(cues), look, base)
         .into_iter()
         .collect()
@@ -1420,7 +1420,7 @@ fn heard(segment: Segment) -> Heard {
 /// The look captions are set in, before their own size and place: the
 /// picked caption style's, with its words' looks, and the style's own
 /// size as a multiple of the middle one.
-fn caption_base(studio: &Studio) -> (Option<Title>, f64) {
+pub(crate) fn caption_base(studio: &Studio) -> (Option<Title>, f64) {
     match picked_style(studio) {
         Some(style) => (Some(style.title(CAPTION_SIZES[1])), style.size),
         None => (None, 1.0),

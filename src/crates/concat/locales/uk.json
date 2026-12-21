@@ -1166,6 +1166,8 @@
   "sysinfo.processor": "Процесор",
   "sysinfo.renderer": "Рендерер",
   "sysinfo.toolchain": "Інструментарій",
+  "textPanel.appliedStyleToCaptions": "Застосовано до {0} субтитрів",
+  "textPanel.applyStyleToEveryCaption": "Застосувати до всіх субтитрів",
   "textPanel.background": "Фон",
   "textPanel.backgroundColor": "Колір фону",
   "textPanel.backgroundOpacity": "Непрозорість фону",

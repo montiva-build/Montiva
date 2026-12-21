@@ -1166,6 +1166,8 @@
   "sysinfo.processor": "المعالج",
   "sysinfo.renderer": "أداة التصيير",
   "sysinfo.toolchain": "سلسلة الأدوات",
+  "textPanel.appliedStyleToCaptions": "اتطبّق على {0} كابشن",
+  "textPanel.applyStyleToEveryCaption": "طبّق على كل الكابشنز",
   "textPanel.background": "الخلفية",
   "textPanel.backgroundColor": "لون الخلفية",
   "textPanel.backgroundOpacity": "عتامة الخلفية",

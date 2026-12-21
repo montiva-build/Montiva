@@ -1166,6 +1166,8 @@
   "sysinfo.processor": "Processzor",
   "sysinfo.renderer": "Renderelő",
   "sysinfo.toolchain": "Eszközlánc",
+  "textPanel.appliedStyleToCaptions": "Alkalmazva {0} feliratra",
+  "textPanel.applyStyleToEveryCaption": "Alkalmazás minden feliratra",
   "textPanel.background": "Háttér",
   "textPanel.backgroundColor": "Háttérszín",
   "textPanel.backgroundOpacity": "Háttér átlátszatlansága",

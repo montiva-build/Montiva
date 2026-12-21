@@ -1166,6 +1166,8 @@
   "sysinfo.processor": "Procesor",
   "sysinfo.renderer": "Moduł renderujący",
   "sysinfo.toolchain": "Narzędzia kompilacji",
+  "textPanel.appliedStyleToCaptions": "Zastosowano do {0} napisów",
+  "textPanel.applyStyleToEveryCaption": "Zastosuj do wszystkich napisów",
   "textPanel.background": "Tło",
   "textPanel.backgroundColor": "Kolor tła",
   "textPanel.backgroundOpacity": "Krycie tła",

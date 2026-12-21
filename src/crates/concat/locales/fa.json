@@ -1166,6 +1166,8 @@
   "sysinfo.processor": "پردازنده",
   "sysinfo.renderer": "رندرر",
   "sysinfo.toolchain": "زنجیره ابزار (Toolchain)",
+  "textPanel.appliedStyleToCaptions": "روی {0} زیرنویس اعمال شد",
+  "textPanel.applyStyleToEveryCaption": "روی همهٔ زیرنویس‌ها اعمال شود",
   "textPanel.background": "پس‌زمینه",
   "textPanel.backgroundColor": "رنگ پس‌زمینه",
   "textPanel.backgroundOpacity": "شفافیت پس‌زمینه",

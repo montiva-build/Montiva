@@ -20,8 +20,7 @@ use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
-use concat_doc::commands::{Command, Cue};
-use concat_doc::model::CaptionLook;
+use concat_doc::commands::Command;
 
 use crate::doc_view;
 use crate::host::Shell;
@@ -211,19 +210,17 @@ const LAID_DOWN: [(&str, &str, &str); 6] = [
     ("transition", "concat.crossfade", "Crossfade"),
 ];
 
-/// The scene the export proves: the added packages on the clip, and two
-/// imported caption tracks, each with a style picked for it.
+/// The scene the export proves: the added packages on the clip, and a real
+/// SubRip file imported the way the sheet imports one.
 ///
-/// The captions are placed the way an SRT import places them - one command,
-/// one lane, a look of its own - and a style is picked with that track
-/// selected, so it lands on that lane and no other. Two lanes, because the
-/// two styles prove different things: Bounce is a look, and Typewriter is a
-/// look and an effect, and a picture that showed one would say nothing
-/// about the other. Every cue of each must come out in its lane's style,
-/// which is what a pick that only remembered itself never did: the run
-/// fails, naming the count, if any cue is left in the look it was imported
-/// in. It is checked before the export starts, so a slow renderer costs the
-/// check nothing.
+/// The captions are read and placed by the same two functions "Import
+/// SRT…" runs, and the styles are picked by the same call the panel's pick
+/// makes - with nothing selected, a clip, one caption and the whole track,
+/// every one of which must reach every cue of the file. Then the panel's
+/// one action, which knows nothing of the selection, must change every
+/// caption on the timeline and say how many. A pick that only remembered
+/// itself would fail here, naming the count. It is checked before the
+/// export starts, so a slow renderer costs the checks nothing.
 fn style_scene(studio: &mut crate::studio::Studio) {
     // Nothing selected: what a person has when they import a subtitle file
     // and pick a style for it, and what the run means to prove.
@@ -232,59 +229,114 @@ fn style_scene(studio: &mut crate::studio::Studio) {
         studio.place_at_playhead(&format!("{sort}:{id}:{label}"));
     }
     let dirs = &studio.host.dirs;
-    let Some(classic) = concat_host::caption_styles::find(dirs, "concat.classic") else {
-        fail("the Classic caption style is not installed");
-    };
     let Some(bounce) = concat_host::caption_styles::find(dirs, "concat.bounce") else {
         fail("the Bounce caption style is not installed");
     };
     let Some(typewriter) = concat_host::caption_styles::find(dirs, "concat.typewriter") else {
         fail("the Typewriter caption style is not installed");
     };
-    // Two words a cue, so a line that lost its last word would show in the
-    // picture rather than pass for a complete one, and one cue after the
-    // other so the two lanes never cover each other on screen.
-    let cue = |start: f64, words: &str| Cue {
-        start: doc_view::tick(start),
-        len: doc_view::len(2.0),
-        words: words.to_owned(),
-        times: Vec::new(),
-        heard: None,
+    // A real SubRip file, read and placed by the same two functions the
+    // sheet's "Import SRT…" runs, and styled by the same call the panel's
+    // pick makes: three cues, each with two words. Nothing here is
+    // synthetic - what the run proves is what a person does with a file.
+    let path = std::env::temp_dir().join("montiva-smoke-captions.srt");
+    let file = "1\n00:00:00,500 --> 00:00:02,400\nfirst line\n\n\
+                2\n00:00:02,600 --> 00:00:03,600\nsecond line\n\n\
+                3\n00:00:03,700 --> 00:00:04,600\nthird line\n";
+    if let Err(error) = std::fs::write(&path, file) {
+        fail(&format!("the subtitle file was not written: {error}"));
+    }
+    let cues = match crate::panes::captions::read_subtitles(&path) {
+        Ok(cues) => cues,
+        Err(error) => fail(&format!("the subtitle file was not read: {error}")),
     };
-    let imported = CaptionLook::of(&classic.title(0.09), 0.3);
-    let caption_lanes = |studio: &crate::studio::Studio| -> Vec<_> {
-        doc_view::lanes(studio.doc())
-            .into_iter()
-            .filter(|lane| {
-                doc_view::lane(studio.doc(), *lane).is_some_and(|lane| lane.captions.is_some())
+    let read = cues.len();
+    let (base, scale) = crate::panes::captions::caption_base(studio);
+    let commands = crate::panes::captions::srt_commands(cues, (0.09, 0.09 * scale), base.as_ref());
+    let imported = match commands.len() {
+        0 => fail("the subtitle file placed no captions"),
+        1 => commands.into_iter().next().expect("one"),
+        _ => Command::Batch { commands },
+    };
+    if studio.apply(imported).is_err() {
+        fail("the captions from the subtitle file were not placed");
+    }
+    if read < 2 {
+        fail(&format!("the subtitle file reads as {read} cues, and must read as more"));
+    }
+    // What the style panel's pick does, in each of the states a person can
+    // be in when they click one: nothing selected, the clip selected, one
+    // caption selected, the whole track selected. Every cue of the imported
+    // file must come out in the style in all four.
+    let caption_lane = doc_view::lanes(studio.doc())
+        .into_iter()
+        .find(|lane| {
+            doc_view::lane(studio.doc(), *lane).is_some_and(|lane| lane.captions.is_some())
+        })
+        .unwrap_or_else(|| fail("the imported captions are on no caption lane"));
+    let cue_ids: Vec<String> = doc_view::on_lane(studio.doc(), caption_lane)
+        .map(|(id, _)| id.to_string())
+        .collect();
+    let elsewhere = doc_view::items(studio.doc())
+        .into_iter()
+        .map(|(id, _)| id.to_string())
+        .find(|id| !cue_ids.contains(id))
+        .unwrap_or_default();
+    let states: [(&str, Vec<String>); 4] = [
+        ("nothing selected", Vec::new()),
+        ("a clip selected", vec![elsewhere.clone()]),
+        ("one caption selected", cue_ids.iter().take(1).cloned().collect()),
+        ("the whole track selected", cue_ids.clone()),
+    ];
+    for (what, selection) in states {
+        studio.selection = selection;
+        studio.apply_caption_style("concat.bounce");
+        let styled = doc_view::on_lane(studio.doc(), caption_lane)
+            .filter(|(_, item)| {
+                doc_view::title(item).is_some_and(|title| title.font_weight == bounce.title(0.09).font_weight)
             })
-            .collect()
-    };
-    for (start, words, style) in [
-        (0.5, "first line", "concat.bounce"),
-        (2.7, "second line", "concat.typewriter"),
-    ] {
-        let before = caption_lanes(studio);
-        let _ = studio.apply(Command::PlaceCaptions {
-            cues: vec![cue(start, words)],
-            look: imported.clone(),
-            lane: None,
-        });
-        let Some(lane) = caption_lanes(studio)
-            .into_iter()
-            .find(|lane| !before.contains(lane))
-        else {
-            fail("the cue the run placed is on no new caption lane");
-        };
-        let Some((id, _)) = doc_view::on_lane(studio.doc(), lane).next() else {
-            fail("the cue the run placed is not on its lane");
-        };
-        // The pick lands on the lane the selection is on, as it does for a
-        // person with that cue selected.
-        studio.selection = vec![id.to_string()];
-        studio.apply_caption_style(style);
+            .count();
+        if styled != cue_ids.len() {
+            fail(&format!(
+                "the picked style reached {styled} of the {} cues with {what}",
+                cue_ids.len()
+            ));
+        }
     }
     studio.selection.clear();
+    // And the one that carries an effect: picked with nothing selected, it
+    // must reach every cue of the file too.
+    studio.apply_caption_style("concat.typewriter");
+    let typed = doc_view::on_lane(studio.doc(), caption_lane)
+        .filter(|(_, item)| {
+            doc_view::title(item).is_some_and(|title| title.font_weight == typewriter.title(0.09).font_weight)
+        })
+        .count();
+    if typed != cue_ids.len() {
+        fail(&format!(
+            "the Typewriter pick reached {typed} of the {} cues of the subtitle file",
+            cue_ids.len()
+        ));
+    }
+    // And the one action the panel offers, which knows nothing of the
+    // selection: it puts the style on every cue and says how many.
+    studio.selection.clear();
+    let everywhere = studio.apply_caption_style_everywhere("concat.bounce");
+    let all: usize = doc_view::lanes(studio.doc())
+        .into_iter()
+        .filter(|lane| {
+            doc_view::lane(studio.doc(), *lane).is_some_and(|lane| lane.captions.is_some())
+        })
+        .map(|lane| doc_view::on_lane(studio.doc(), lane).count())
+        .sum();
+    if everywhere != all || all == 0 {
+        fail(&format!(
+            "the one action changed {everywhere} captions of the {all} on the timeline"
+        ));
+    }
+    log::info!(
+        "smoke: the subtitle file's {read} cues took the style with nothing selected, a clip, one cue and the whole track, and the one action changed {everywhere}"
+    );
     let want_bounce = bounce.title(0.09).font_weight;
     let want_typing = typewriter.title(0.09).font_weight;
     let (mut cues, mut looked, mut typed, mut wearing, mut thin) = (0, 0, 0, 0, 0);

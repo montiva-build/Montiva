@@ -1166,6 +1166,8 @@
   "sysinfo.processor": "Prosesor",
   "sysinfo.renderer": "Perender",
   "sysinfo.toolchain": "Rantai alat",
+  "textPanel.appliedStyleToCaptions": "Diterapkan ke {0} takarir",
+  "textPanel.applyStyleToEveryCaption": "Terapkan ke semua takarir",
   "textPanel.background": "Latar belakang",
   "textPanel.backgroundColor": "Warna latar belakang",
   "textPanel.backgroundOpacity": "Opasitas latar belakang",

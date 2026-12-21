@@ -1166,6 +1166,8 @@
   "sysinfo.processor": "Bộ xử lý",
   "sysinfo.renderer": "Trình kết xuất",
   "sysinfo.toolchain": "Bộ công cụ",
+  "textPanel.appliedStyleToCaptions": "Đã áp dụng cho {0} phụ đề",
+  "textPanel.applyStyleToEveryCaption": "Áp dụng cho mọi phụ đề",
   "textPanel.background": "Nền",
   "textPanel.backgroundColor": "Màu nền",
   "textPanel.backgroundOpacity": "Độ mờ đục của nền",

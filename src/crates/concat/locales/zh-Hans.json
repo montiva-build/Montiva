@@ -1166,6 +1166,8 @@
   "sysinfo.processor": "处理器",
   "sysinfo.renderer": "渲染器",
   "sysinfo.toolchain": "工具链",
+  "textPanel.appliedStyleToCaptions": "已应用到 {0} 条字幕",
+  "textPanel.applyStyleToEveryCaption": "应用到所有字幕",
   "textPanel.background": "背景",
   "textPanel.backgroundColor": "背景颜色",
   "textPanel.backgroundOpacity": "背景不透明度",

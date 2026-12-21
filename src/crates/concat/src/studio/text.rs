@@ -461,6 +461,54 @@ impl Studio {
         self.sync_caption_effects_for(package.effect.clone());
     }
 
+    /// The style `id` on every caption of every caption lane, whatever is
+    /// selected - nothing, a clip, one caption, the whole track - and in
+    /// one undo step. What the panel's "apply to every caption" sends, so
+    /// a person who imported a subtitle file does not have to know what to
+    /// select before the style will land. Returns how many cues it
+    /// changed, for the panel to say out loud.
+    pub fn apply_caption_style_everywhere(&mut self, id: &str) -> usize {
+        let Some(package) = concat_host::caption_styles::find(&self.host.dirs, id) else {
+            return 0;
+        };
+        let lanes: Vec<model::LaneId> = doc_view::lanes(self.doc())
+            .into_iter()
+            .filter(|lane| {
+                doc_view::lane(self.doc(), *lane).is_some_and(|lane| lane.captions.is_some())
+            })
+            .collect();
+        let mut commands = Vec::new();
+        let mut changed = 0;
+        for lane in lanes {
+            let Some(current) = doc_view::lane(self.doc(), lane)
+                .and_then(|lane| lane.captions.clone())
+            else {
+                continue;
+            };
+            let look =
+                model::CaptionLook::of(&package.title(current.title.font_size), current.offset_y);
+            if look == current {
+                continue;
+            }
+            changed += doc_view::on_lane(self.doc(), lane).count();
+            commands.push(Command::SetCaptionLook {
+                lane,
+                look: Some(look),
+            });
+        }
+        match commands.len() {
+            0 => {}
+            1 => {
+                self.apply(commands.remove(0));
+            }
+            _ => {
+                self.apply(Command::Batch { commands });
+            }
+        }
+        self.sync_caption_effects_for(package.effect.clone());
+        changed
+    }
+
     /// The effect the picked caption style brings, if it brings one.
     fn picked_caption_effect(&self) -> Option<String> {
         let id = self.prefs.caption_look.as_deref()?;

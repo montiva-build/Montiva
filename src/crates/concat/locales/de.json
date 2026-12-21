@@ -1166,6 +1166,8 @@
   "sysinfo.processor": "Prozessor",
   "sysinfo.renderer": "Renderer",
   "sysinfo.toolchain": "Toolchain",
+  "textPanel.appliedStyleToCaptions": "Auf {0} Untertitel angewendet",
+  "textPanel.applyStyleToEveryCaption": "Auf alle Untertitel anwenden",
   "textPanel.background": "Hintergrund",
   "textPanel.backgroundColor": "Hintergrundfarbe",
   "textPanel.backgroundOpacity": "Hintergrund-Deckkraft",

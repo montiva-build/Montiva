@@ -2037,6 +2037,18 @@ impl Studio {
         if styles_global.get_picked_id().as_str() != picked {
             styles_global.set_picked_id(picked.into());
         }
+        // How many captions there are, for the one action that puts a style
+        // on all of them: it is not offered when there is nothing to reach.
+        let cues = doc_view::lanes(self.doc())
+            .into_iter()
+            .filter(|lane| {
+                doc_view::lane(self.doc(), *lane).is_some_and(|lane| lane.captions.is_some())
+            })
+            .map(|lane| doc_view::on_lane(self.doc(), lane).count())
+            .sum::<usize>();
+        if styles_global.get_cues() != cues as i32 {
+            styles_global.set_cues(cues as i32);
+        }
         let editor = app.global::<Editor>();
         set_changed(
             editor.get_captions_sheet(),

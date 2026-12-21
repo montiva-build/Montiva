@@ -1166,6 +1166,8 @@
   "sysinfo.processor": "Prosessor",
   "sysinfo.renderer": "Render",
   "sysinfo.toolchain": "Alətlər zənciri",
+  "textPanel.appliedStyleToCaptions": "{0} altyazıya tətbiq edildi",
+  "textPanel.applyStyleToEveryCaption": "Bütün altyazılara tətbiq et",
   "textPanel.background": "Fon",
   "textPanel.backgroundColor": "Fon rəngi",
   "textPanel.backgroundOpacity": "Fon şəffaflığı",

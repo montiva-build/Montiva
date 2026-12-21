@@ -46,7 +46,14 @@ export global CaptionStyles {
     in property <[CaptionStyleCard]> cards;
     /// The id of the style picked.
     in property <string> picked-id;
+    /// How many captions the timeline shows: the line under the grid says
+    /// what the one action below it would reach, and is not there at all
+    /// when there is nothing to reach.
+    in property <int> cues;
     callback picked(id: string);
+    /// Put the picked style on every caption of the timeline, whatever is
+    /// selected: one action, one undo step.
+    callback apply-to-every-caption();
 }
 
 /// A caption style's card: its picture, its name under it, and an accent
@@ -628,6 +635,18 @@ export component CaptionsForm inherits VerticalLayout {
             title: I18n.t("textPanel.style");
 
             CaptionStyleGrid {}
+
+            // The action a person actually wants after importing a subtitle
+            // file: the style they just picked, on every cue of it. What to
+            // select first is a question this answers itself, and the count
+            // it reports is how they see that it landed.
+            if CaptionStyles.cues > 0: Button {
+                block: true;
+                ghost: true;
+                glyph: Glyph.text-mark;
+                label: I18n.t("textPanel.applyStyleToEveryCaption");
+                clicked => { CaptionStyles.apply-to-every-caption(); }
+            }
         }
 
         // How the words heard are cut into captions, a dropdown on its

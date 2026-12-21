@@ -1917,6 +1917,25 @@ fn start(project: Option<std::path::PathBuf>, smoke: Smoke) -> Result<(), slint:
         }));
     }
     app.global::<crate::ui::CaptionStyles>()
+        .on_apply_to_every_caption(on_window!(|state| {
+            // The style the panel shows as picked, on every caption of the
+            // timeline: the one action a person needs after importing a
+            // subtitle file, and it says how many cues it reached.
+            let id = state
+                .prefs
+                .caption_look
+                .clone()
+                .unwrap_or_else(|| crate::panes::captions::caption_style_id(&state).to_owned());
+            state.prefs.caption_look = Some(id.clone());
+            state.prefs.save(&state.host.dirs);
+            let changed = state.apply_caption_style_everywhere(&id);
+            let said = crate::i18n::tf(
+                "textPanel.appliedStyleToCaptions",
+                &[&changed],
+            );
+            state.notify(&said, false);
+        }));
+    app.global::<crate::ui::CaptionStyles>()
         .on_picked(on_window!(|state, id: SharedString| {
             state.prefs.caption_look = Some(id.to_string());
             state.prefs.save(&state.host.dirs);

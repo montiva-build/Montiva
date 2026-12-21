@@ -1166,6 +1166,8 @@
   "sysinfo.processor": "מעבד",
   "sysinfo.renderer": "מרנדר",
   "sysinfo.toolchain": "שרשרת כלים",
+  "textPanel.appliedStyleToCaptions": "הוחל על {0} כתוביות",
+  "textPanel.applyStyleToEveryCaption": "החל על כל הכתוביות",
   "textPanel.background": "רקע",
   "textPanel.backgroundColor": "צבע רקע",
   "textPanel.backgroundOpacity": "אטימות רקע",

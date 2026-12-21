@@ -1166,6 +1166,8 @@
   "sysinfo.processor": "Procesor",
   "sysinfo.renderer": "Renderer",
   "sysinfo.toolchain": "Alatni lanac",
+  "textPanel.appliedStyleToCaptions": "Primijenjeno na {0} titlova",
+  "textPanel.applyStyleToEveryCaption": "Primijeni na sve titlove",
   "textPanel.background": "Pozadina",
   "textPanel.backgroundColor": "Boja pozadine",
   "textPanel.backgroundOpacity": "Neprozirnost pozadine",

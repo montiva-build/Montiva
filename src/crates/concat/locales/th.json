@@ -1166,6 +1166,8 @@
   "sysinfo.processor": "โปรเซสเซอร์",
   "sysinfo.renderer": "ตัวเรนเดอร์",
   "sysinfo.toolchain": "ทูลเชน",
+  "textPanel.appliedStyleToCaptions": "ใช้กับคำบรรยาย {0} รายการแล้ว",
+  "textPanel.applyStyleToEveryCaption": "ใช้กับคำบรรยายทั้งหมด",
   "textPanel.background": "พื้นหลัง",
   "textPanel.backgroundColor": "สีพื้นหลัง",
   "textPanel.backgroundOpacity": "ความทึบพื้นหลัง",

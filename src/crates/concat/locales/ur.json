@@ -1166,6 +1166,8 @@
   "sysinfo.processor": "پروسیسر",
   "sysinfo.renderer": "رینڈرر",
   "sysinfo.toolchain": "ٹول چین",
+  "textPanel.appliedStyleToCaptions": "{0} سب ٹائٹلز پر لاگو ہو گیا",
+  "textPanel.applyStyleToEveryCaption": "تمام سب ٹائٹلز پر لاگو کریں",
   "textPanel.background": "پس منظر",
   "textPanel.backgroundColor": "پس منظر کا رنگ",
   "textPanel.backgroundOpacity": "پس منظر کا دھندلاپن",

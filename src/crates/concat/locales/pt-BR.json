@@ -1166,6 +1166,8 @@
   "sysinfo.processor": "Processador",
   "sysinfo.renderer": "Renderizador",
   "sysinfo.toolchain": "Toolchain",
+  "textPanel.appliedStyleToCaptions": "Aplicado a {0} legendas",
+  "textPanel.applyStyleToEveryCaption": "Aplicar a todas as legendas",
   "textPanel.background": "Fundo",
   "textPanel.backgroundColor": "Cor do fundo",
   "textPanel.backgroundOpacity": "Opacidade do fundo",
