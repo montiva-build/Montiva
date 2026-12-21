@@ -32,8 +32,12 @@ use crate::panes::start::StartMsg;
 use crate::ui::ExportPhase;
 
 /// How long one step may take before the run fails on it. An export of a
-/// short clip on an emulator in software is well under a minute.
-const STEP_LIMIT: Duration = Duration::from_secs(240);
+/// short clip on an emulator in software is well under a minute, but the
+/// scene the run exports now wears six shader packages at once, and the
+/// software rasteriser the runner draws with takes minutes over it: the
+/// limit is the export's own, so a slow renderer is never read as a step
+/// that never landed.
+const STEP_LIMIT: Duration = Duration::from_secs(900);
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Step {
