@@ -228,12 +228,30 @@ fn style_scene(studio: &mut crate::studio::Studio) {
     for (sort, id, label) in LAID_DOWN {
         studio.place_at_playhead(&format!("{sort}:{id}:{label}"));
     }
-    let dirs = &studio.host.dirs;
-    let Some(bounce) = concat_host::caption_styles::find(dirs, "concat.bounce") else {
-        fail("the Bounce caption style is not installed");
+    // What the scene needs of the styles is read before the first edit, and
+    // owned: the packages are owned and so is the list, so no borrow of the
+    // studio is still alive when the calls that change it run.
+    let (styles, bounce, typewriter) = {
+        let dirs = &studio.host.dirs;
+        let Some(bounce) = concat_host::caption_styles::find(dirs, "concat.bounce") else {
+            fail("the Bounce caption style is not installed");
+        };
+        let Some(typewriter) = concat_host::caption_styles::find(dirs, "concat.typewriter") else {
+            fail("the Typewriter caption style is not installed");
+        };
+        (concat_host::caption_styles::all(dirs), bounce, typewriter)
     };
-    let Some(typewriter) = concat_host::caption_styles::find(dirs, "concat.typewriter") else {
-        fail("the Typewriter caption style is not installed");
+    // What a style sets and what a caption keeps: the face, the weight, the
+    // fill, the plate and the outline. The size is the lane's own, which the
+    // style scales and does not replace, so it is not asked here.
+    let wears = |title: &concat_doc::model::Title, package: &concat_host::caption_styles::CaptionPackage| {
+        let want = package.title(title.font_size);
+        title.font_family == want.font_family
+            && title.font_weight == want.font_weight
+            && title.color == want.color
+            && title.plate == want.plate
+            && title.stroke_color == want.stroke_color
+            && title.stroke_width == want.stroke_width
     };
     // A real SubRip file, read and placed by the same two functions the
     // sheet's "Import SRT…" runs, and styled by the same call the panel's
@@ -302,9 +320,7 @@ fn style_scene(studio: &mut crate::studio::Studio) {
         studio.selection = selection;
         studio.apply_caption_style("concat.bounce");
         let styled = doc_view::on_lane(studio.doc(), caption_lane)
-            .filter(|(_, item)| {
-                doc_view::title(item).is_some_and(|title| title.font_weight == bounce.title(0.09).font_weight)
-            })
+            .filter(|(_, item)| doc_view::title(item).is_some_and(|title| wears(title, &bounce)))
             .count();
         if styled != cue_ids.len() {
             fail(&format!(
@@ -318,9 +334,7 @@ fn style_scene(studio: &mut crate::studio::Studio) {
     // must reach every cue of the file too.
     studio.apply_caption_style("concat.typewriter");
     let typed = doc_view::on_lane(studio.doc(), caption_lane)
-        .filter(|(_, item)| {
-            doc_view::title(item).is_some_and(|title| title.font_weight == typewriter.title(0.09).font_weight)
-        })
+        .filter(|(_, item)| doc_view::title(item).is_some_and(|title| wears(title, &typewriter)))
         .count();
     if typed != cue_ids.len() {
         fail(&format!(
@@ -351,18 +365,6 @@ fn style_scene(studio: &mut crate::studio::Studio) {
     // are different enough to tell apart: a panel where two of them differ
     // by nothing a person can see is a panel where picking one looks like
     // nothing happened, which is what sent this run here.
-    // What a style sets and what a caption keeps: the face, the weight, the
-    // fill, the plate and the outline. The size is the lane's own, which the
-    // style scales and does not replace, so it is not asked here.
-    let wears = |title: &concat_doc::model::Title, package: &concat_host::caption_styles::CaptionPackage| {
-        let want = package.title(title.font_size);
-        title.font_family == want.font_family
-            && title.font_weight == want.font_weight
-            && title.color == want.color
-            && title.plate == want.plate
-            && title.stroke_color == want.stroke_color
-            && title.stroke_width == want.stroke_width
-    };
     let mut off = 0;
     for lane in doc_view::lanes(studio.doc()) {
         if doc_view::lane(studio.doc(), lane).is_none_or(|lane| lane.captions.is_none()) {
@@ -382,7 +384,6 @@ fn style_scene(studio: &mut crate::studio::Studio) {
             "{off} of the {all} captions are not in the style the one action put there"
         ));
     }
-    let styles = concat_host::caption_styles::all(dirs);
     // The faces this build carries that read Arabic, which is the language
     // the captions are in: a style set in a face without it is no style for
     // the person who asked for these.
