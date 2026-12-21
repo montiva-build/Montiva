@@ -131,6 +131,13 @@ function Expect-Ok($what, $file, [string[]]$arguments, $path, $seconds, [hashtab
   if ($out) { $out -split "`n" | Select-Object -Last 60 | ForEach-Object { Write-Host "  $_" } }
   $code = $process.ExitCode
   if ($code -ne 0) {
+    # What the program itself said, as annotations: the run page carries
+    # those, and the step's output is a log nobody here can open.
+    if ($env:GITHUB_ACTIONS) {
+      foreach ($line in ($out -split "`n" | Select-Object -Last 40)) {
+        if ($line.Trim()) { Write-Host ("::error::" + ($line -replace '%', '%25' -replace "`r", '' -replace "`n", ' ')) }
+      }
+    }
     Show-Crash $file $started
     Show-Log $started
     $meaning = $meanings[[int]$code]
@@ -211,7 +218,7 @@ try {
   # lines, which say which check it was rather than only the exit code.
   $why = Find-Log $exportStarted
   if ($why) {
-    foreach ($line in (Get-Content $why.FullName -Tail 30)) {
+    foreach ($line in (Get-Content $why.FullName -Tail 60)) {
       if ($line.Trim()) { Write-Host ("::error::" + ($line -replace '%', '%25' -replace "`r", '' -replace "`n", ' ')) }
     }
   }

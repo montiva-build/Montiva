@@ -323,18 +323,24 @@ fn style_scene(studio: &mut crate::studio::Studio) {
             "the picks reached {looked} cues of Bounce and {typed} of Typewriter, of {cues}"
         ));
     }
-    if wearing != 1 {
+    // One caption effect for the document, as the app keeps it: the style
+    // that carries it puts it on every caption, whichever lane it sits on.
+    if wearing != cues {
         fail(&format!(
-            "the Typewriter effect is on {wearing} of the {cues} cues, and must be on its own one"
+            "the Typewriter effect is on {wearing} of the {cues} cues, and a style's effect reaches every caption"
         ));
     }
     log::info!(
-        "smoke: a lane each for Bounce and Typewriter, the pick on every cue, and the Typewriter effect on its own"
+        "smoke: a lane each for Bounce and Typewriter, the pick on every cue, and the effect the style carries on every one"
     );
 }
 
-/// Ends the run as failed, with the reason in the log.
+/// Ends the run as failed, with the reason in the log and on stderr: the
+/// caller reads both, and a log line written just before the process goes
+/// can still be in the writer's hands when it does.
 fn fail(why: &str) -> ! {
     log::error!("smoke: the export run failed: {why}");
+    eprintln!("smoke: the export run failed: {why}");
+    log::Log::flush(log::logger());
     crate::leave(1)
 }
