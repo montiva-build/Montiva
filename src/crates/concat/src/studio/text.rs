@@ -537,13 +537,13 @@ impl Studio {
 /// none is picked, so a change of style leaves nothing of the one before it.
 const CAPTION_EFFECTS: &[&str] = &["concat.typewriter"];
 
-/// The caption lanes a picked style goes to, given what is selected: the
-/// lane of a selected caption; else - with nothing selected - every
-/// caption lane the project has, so a look picked for the project's
-/// captions shows on all of them.
+/// The caption lanes a picked style goes to: the lane of a selected
+/// caption; else every caption lane the project has.
 ///
-/// A selection of clips that are not captions gives none: a pick goes to
-/// no lane rather than to a lane the person was not working on.
+/// A style is the look of the project's captions, not of the clip that
+/// happens to be selected, so a pick with a video clip on screen - or with
+/// nothing selected at all - still lands on the captions. Nothing selected
+/// that is a caption is not a reason for a pick to do nothing.
 pub(super) fn caption_style_lanes(
     doc: &model::Model,
     selection: &[String],
@@ -558,9 +558,10 @@ pub(super) fn caption_style_lanes(
     let lane = doc_view::parse::<ItemId>(first)
         .and_then(|item| doc_view::item(doc, item))
         .map(|clip| clip.lane);
-    lane.filter(|lane| captions.contains(lane))
-        .into_iter()
-        .collect()
+    match lane.filter(|lane| captions.contains(lane)) {
+        Some(lane) => vec![lane],
+        None => captions,
+    }
 }
 
 /// A caption lane's look after an edit to the clips `ids`, as `echo` has

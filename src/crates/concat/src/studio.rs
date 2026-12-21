@@ -3318,9 +3318,9 @@ mod tests {
     }
 
     /// A style picked with an imported caption track selected lands on
-    /// that lane, every cue of it as one edit; with nothing selected it
-    /// lands on every caption lane the project has; a pick made with a
-    /// video clip selected lands on no caption lane at all.
+    /// that lane, every cue of it as one edit; with nothing selected, or
+    /// with a clip that is not a caption, it lands on every caption lane
+    /// the project has.
     #[test]
     fn a_picked_caption_style_finds_the_caption_lanes() {
         use concat_doc::commands::Cue;
@@ -3372,8 +3372,8 @@ mod tests {
         );
         assert_eq!(
             lanes(&bench, &[clip.to_string()]),
-            Vec::<LaneId>::new(),
-            "a video clip is not a caption"
+            vec![lane],
+            "a video clip selected is not a reason for a pick to do nothing"
         );
         let second = place(&mut bench, vec![cue(5.0, "third")]);
         assert_ne!(second, lane, "another import makes another caption lane");

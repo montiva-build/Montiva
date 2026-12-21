@@ -211,6 +211,9 @@ const LAID_DOWN: [(&str, &str, &str); 6] = [
 /// what a pick that only remembered itself never did: the run fails, naming
 /// the count, if any cue is left in the look it was imported in.
 fn style_scene(studio: &mut crate::studio::Studio) {
+    // Nothing selected: what a person has when they import a subtitle file
+    // and pick a style for it, and what the run means to prove.
+    studio.selection.clear();
     for (sort, id, label) in LAID_DOWN {
         studio.place_at_playhead(&format!("{sort}:{id}:{label}"));
     }
