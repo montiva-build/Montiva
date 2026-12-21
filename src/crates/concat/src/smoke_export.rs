@@ -193,12 +193,17 @@ pub(crate) fn drive(clip: PathBuf) -> slint::Timer {
 /// the message a card dragged out of the library sends: a package whose
 /// manifest or shader the window cannot take fails the run here, in the
 /// log, rather than in someone's export.
-/// Two, not all seven: each layer is another shader pass on every frame,
-/// and on the software renderer the CI runs on six of them took the export
-/// past the step's own limit. One effect and one transition still put a
-/// package's shader into a real export, which is what this is for.
-const LAID_DOWN: [(&str, &str, &str); 2] = [
+/// All six shader packages, so the export a release carries is a picture of
+/// every one of them and not of two: each layer is another pass on every
+/// frame, and the software renderer the CI runs on needs the longer limit
+/// the smoke script gives it for this. The seventh - Bounce - is a caption
+/// style, and the scene wears it on every cue below.
+const LAID_DOWN: [(&str, &str, &str); 6] = [
     ("filter", "concat.black-noise", "Black Noise"),
+    ("filter", "concat.rgb-split", "RGB Split"),
+    ("filter", "concat.camera-shake", "Camera Shake"),
+    ("filter", "concat.swing", "Swing"),
+    ("filter", "concat.slow-zoom", "Slow Zoom"),
     ("transition", "concat.crossfade", "Crossfade"),
 ];
 

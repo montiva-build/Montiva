@@ -204,7 +204,7 @@ $clip = (Resolve-Path (Join-Path $PSScriptRoot "..\..\src\crates\concat-media\fi
 $exportStarted = Get-Date
 $exportFailed = $null
 try {
-  Expect-Ok "montiva.exe --smoke-export" $exe @("--smoke-export", $clip) $bare 300
+  Expect-Ok "montiva.exe --smoke-export" $exe @("--smoke-export", $clip) $bare 600
 } catch {
   $exportFailed = $_
   # Why it failed, as annotations the run page shows: the app's own last
@@ -240,7 +240,7 @@ if (-not $exportFailed) {
 # line to measure the CPU's frames against.
 # Only "every frame on WARP" fails the step, as the first run above does:
 # a frame with an effect is still WARP's, so its device must last.
-function Probe-Export($what, [hashtable]$extra, [switch]$mustLast) {
+function Probe-Export($what, [hashtable]$extra, [switch]$mustLast, [int]$limit = 180) {
   $info = New-Object System.Diagnostics.ProcessStartInfo
   $info.FileName = $exe
   [void]$info.ArgumentList.Add("--smoke-export")
@@ -255,10 +255,10 @@ function Probe-Export($what, [hashtable]$extra, [switch]$mustLast) {
   $process = [System.Diagnostics.Process]::Start($info)
   $null = $process.StandardOutput.ReadToEndAsync()
   $null = $process.StandardError.ReadToEndAsync()
-  if (-not $process.WaitForExit(180 * 1000)) {
+  if (-not $process.WaitForExit($limit * 1000)) {
     $process.Kill($true)
-    Write-Host ("  {0,-34} still running after 180 s" -f $what)
-    if ($mustLast) { $script:exportFailed = "the export with every frame on WARP was still running after 180 s" }
+    Write-Host ("  {0,-34} still running after {1} s" -f $what, $limit)
+    if ($mustLast) { $script:exportFailed = "the export with every frame on WARP was still running after $limit s" }
     return
   }
   $process.WaitForExit()
@@ -281,7 +281,9 @@ function Probe-Export($what, [hashtable]$extra, [switch]$mustLast) {
 
 Say "the export again under each condition (#824)"
 Probe-Export "as shipped, again" @{}
-Probe-Export "every frame on WARP" @{ CONCAT_WARP_DRAWS = "all" } -mustLast
+# Six shader layers on the software renderer: the frame costs what it costs,
+# and this line is the one that has to last to the end, so it gets the room.
+Probe-Export "every frame on WARP" @{ CONCAT_WARP_DRAWS = "all" } -mustLast -limit 900
 Probe-Export "shaders optimised" @{ CONCAT_WARP_DRAWS = "all"; CONCAT_WARP_SHADERS = "optimised" }
 Probe-Export "shaders optimised, WGPU_DEBUG" @{ CONCAT_WARP_DRAWS = "all"; CONCAT_WARP_SHADERS = "optimised"; WGPU_DEBUG = "1" }
 

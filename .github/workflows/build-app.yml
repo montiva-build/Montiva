@@ -1118,7 +1118,7 @@ jobs:
       # (#313). See scripts/ci/smoke-windows.ps1.
       - name: Smoke test (Windows)
         if: matrix.platform == 'windows'
-        timeout-minutes: 15
+        timeout-minutes: 60
         shell: pwsh
         env:
           VERSION: ${{ steps.version.outputs.version }}
