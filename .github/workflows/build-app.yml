@@ -587,6 +587,10 @@ jobs:
         if: failure()
         shell: bash
         run: |
+          # The job's log is only readable signed in; its annotations are
+          # public, so the compiler's own words are lifted out of the log
+          # into the check run as well as the summary.
+          python3 scripts/ci/annotate.py src/build.log || true
           if [ -f src/build.log ]; then
             {
               echo "### Build failed: ${{ matrix.target }}"

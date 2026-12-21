@@ -258,9 +258,10 @@ fn style_scene(studio: &mut crate::studio::Studio) {
         1 => commands.into_iter().next().expect("one"),
         _ => Command::Batch { commands },
     };
-    if studio.apply(imported).is_err() {
-        fail("the captions from the subtitle file were not placed");
-    }
+    // `apply` answers with the id it touched, or none when the edit touched
+    // nothing, so what the import did is read back off the timeline below,
+    // where it is counted, rather than off this call.
+    studio.apply(imported);
     if read < 2 {
         fail(&format!("the subtitle file reads as {read} cues, and must read as more"));
     }
@@ -268,15 +269,24 @@ fn style_scene(studio: &mut crate::studio::Studio) {
     // be in when they click one: nothing selected, the clip selected, one
     // caption selected, the whole track selected. Every cue of the imported
     // file must come out in the style in all four.
+    // The lane the import filled: the caption lane holding the most, so a
+    // lane that was already there and empty is not mistaken for it.
     let caption_lane = doc_view::lanes(studio.doc())
         .into_iter()
-        .find(|lane| {
+        .filter(|lane| {
             doc_view::lane(studio.doc(), *lane).is_some_and(|lane| lane.captions.is_some())
         })
+        .max_by_key(|lane| doc_view::on_lane(studio.doc(), *lane).count())
         .unwrap_or_else(|| fail("the imported captions are on no caption lane"));
     let cue_ids: Vec<String> = doc_view::on_lane(studio.doc(), caption_lane)
         .map(|(id, _)| id.to_string())
         .collect();
+    if cue_ids.len() != read {
+        fail(&format!(
+            "the subtitle file's {read} cues became {} captions on the timeline",
+            cue_ids.len()
+        ));
+    }
     let elsewhere = doc_view::items(studio.doc())
         .into_iter()
         .map(|(id, _)| id.to_string())
@@ -341,11 +351,17 @@ fn style_scene(studio: &mut crate::studio::Studio) {
     // are different enough to tell apart: a panel where two of them differ
     // by nothing a person can see is a panel where picking one looks like
     // nothing happened, which is what sent this run here.
+    // What a style sets and what a caption keeps: the face, the weight, the
+    // fill, the plate and the outline. The size is the lane's own, which the
+    // style scales and does not replace, so it is not asked here.
     let wears = |title: &concat_doc::model::Title, package: &concat_host::caption_styles::CaptionPackage| {
-        let want = package.title(0.09);
+        let want = package.title(title.font_size);
         title.font_family == want.font_family
             && title.font_weight == want.font_weight
-            && (title.font_size - want.font_size).abs() < 1e-6
+            && title.color == want.color
+            && title.plate == want.plate
+            && title.stroke_color == want.stroke_color
+            && title.stroke_width == want.stroke_width
     };
     let mut off = 0;
     for lane in doc_view::lanes(studio.doc()) {
@@ -356,7 +372,7 @@ fn style_scene(studio: &mut crate::studio::Studio) {
             let Some(title) = doc_view::title(item) else {
                 continue;
             };
-            if !wears(title, bounce) {
+            if !wears(title, &bounce) {
                 off += 1;
             }
         }
