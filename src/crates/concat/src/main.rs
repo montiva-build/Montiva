@@ -108,7 +108,7 @@ fn main() -> Result<(), slint::PlatformError> {
             }
         }
         let served = concat_mcp::run(mode).map_err(|error| {
-            log::error!("api: the MCP server for an agent stopped: {error}; Concat exits");
+            log::error!("api: the MCP server for an agent stopped: {error}; Montiva exits");
             slint::PlatformError::Other(error)
         });
         log::logger().flush();
