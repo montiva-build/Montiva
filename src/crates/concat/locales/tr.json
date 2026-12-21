@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "Proje açılamadı.",
   "phoneEngine.noEngine": "Montiva'ın bu sürümü motoru olmadan yapıldı.",
   "phoneEngine.wouldNotStart": "Montiva'ın motoru başlamadı: {0}",
-  "phoneEngineFailed.body": "Projelerine dokunulmadı. Montiva'ı yeniden yüklemek genelde bunu çözer; çözmezse telefonunun modeliyle birlikte github.com/jub0t/Concat/issues adresinden bildir.",
+  "phoneEngineFailed.body": "Projelerine dokunulmadı. Montiva'ı yeniden yüklemek genelde bunu çözer; çözmezse telefonunun modeliyle birlikte github.com/montiva-build/Montiva/issues adresinden bildir.",
   "phoneEngineFailed.title": "Montiva başlatılamıyor",
   "phoneExport.alreadyRunning": "Bir dışa aktarma zaten çalışıyor.",
   "phoneExport.cancelled": "İptal edildi",

@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "پروژه باز نشد.",
   "phoneEngine.noEngine": "این نسخه از Montiva بدون موتورش ساخته شده است.",
   "phoneEngine.wouldNotStart": "موتور Montiva شروع نشد: {0}",
-  "phoneEngineFailed.body": "پروژه‌هایت دست‌نخورده‌اند. نصب دوباره Montiva معمولاً این مشکل را حل می‌کند؛ اگر نشد، آن را همراه با مدل گوشی‌ات در github.com/jub0t/Concat/issues گزارش کن.",
+  "phoneEngineFailed.body": "پروژه‌هایت دست‌نخورده‌اند. نصب دوباره Montiva معمولاً این مشکل را حل می‌کند؛ اگر نشد، آن را همراه با مدل گوشی‌ات در github.com/montiva-build/Montiva/issues گزارش کن.",
   "phoneEngineFailed.title": "Montiva شروع نمی‌شود",
   "phoneExport.alreadyRunning": "یک خروجی گرفتن از قبل در حال اجراست.",
   "phoneExport.cancelled": "لغو شد",

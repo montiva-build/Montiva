@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "Layihə açılmadı.",
   "phoneEngine.noEngine": "Montiva-ın bu versiyası mühərriksiz hazırlanıb.",
   "phoneEngine.wouldNotStart": "Montiva-ın mühərriki başlamadı: {0}",
-  "phoneEngineFailed.body": "Layihələrinə toxunulmayıb. Montiva-ı yenidən quraşdırmaq adətən bunu həll edir; həll etməsə, telefonunun modeli ilə github.com/jub0t/Concat/issues ünvanında bildir.",
+  "phoneEngineFailed.body": "Layihələrinə toxunulmayıb. Montiva-ı yenidən quraşdırmaq adətən bunu həll edir; həll etməsə, telefonunun modeli ilə github.com/montiva-build/Montiva/issues ünvanında bildir.",
   "phoneEngineFailed.title": "Montiva başlaya bilmir",
   "phoneExport.alreadyRunning": "İxrac artıq işləyir.",
   "phoneExport.cancelled": "Ləğv edildi",

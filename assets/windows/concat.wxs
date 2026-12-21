@@ -29,7 +29,7 @@
 
     <Icon Id="montiva.ico" SourceFile="$(var.Root)\assets\icons\montiva.ico" />
     <Property Id="ARPPRODUCTICON" Value="montiva.ico" />
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/jub0t/Concat" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/montiva-build/Montiva" />
 
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="INSTALLFOLDER" Name="Montiva" />
@@ -50,9 +50,9 @@
 
     <Component Id="StartMenu" Directory="ShortcutFolder" Guid="2F0B7C51-6E4D-4A1B-9C3E-8D5F1A2B3C44">
       <Shortcut Id="StartMenuShortcut"
-                Name="Concat"
+                Name="Montiva"
                 Description="Video editor"
-                Target="[INSTALLFOLDER]concat.exe"
+                Target="[INSTALLFOLDER]montiva.exe"
                 WorkingDirectory="INSTALLFOLDER"
                 Icon="montiva.ico" />
       <!-- The way in when a graphics driver draws the window as coloured
@@ -61,7 +61,7 @@
       <Shortcut Id="SafeGraphicsShortcut"
                 Name="Montiva (safe graphics)"
                 Description="Montiva, drawn in software"
-                Target="[INSTALLFOLDER]concat.exe"
+                Target="[INSTALLFOLDER]montiva.exe"
                 Arguments="--software"
                 WorkingDirectory="INSTALLFOLDER"
                 Icon="montiva.ico" />

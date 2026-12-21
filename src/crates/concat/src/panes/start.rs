@@ -102,7 +102,7 @@ const SITE: &str = "https://concatapp.com";
 /// Concat's home on the web: its library and its forum.
 const HOME: &str = "https://concatapp.com/";
 /// The repository: the code, the issues, the releases.
-pub const REPOSITORY: &str = "https://github.com/jub0t/Concat";
+pub const REPOSITORY: &str = "https://github.com/montiva-build/Montiva";
 
 /// Where each of the launch screen's links goes, by the name the screen
 /// sends. One table, so a moved page is one line here. Every address is a
@@ -120,7 +120,7 @@ pub fn link(name: &str) -> Option<String> {
         "discord" => "https://discord.gg/DVuPfpXfqP".to_owned(),
         // The notes for the release this build is, under the tag the
         // release workflow pushes.
-        "release-notes" => format!("{REPOSITORY}/releases/tag/v{}", env!("CARGO_PKG_VERSION")),
+        "release-notes" => format!("{REPOSITORY}/releases"),
         _ => return None,
     })
 }
@@ -762,7 +762,7 @@ mod tests {
         }
         assert_eq!(
             link("release-notes").unwrap(),
-            format!("{REPOSITORY}/releases/tag/v{}", env!("CARGO_PKG_VERSION"))
+            format!("{REPOSITORY}/releases")
         );
         assert_eq!(link("nowhere"), None);
     }

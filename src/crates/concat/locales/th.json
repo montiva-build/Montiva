@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "เปิดโปรเจกต์ไม่ได้",
   "phoneEngine.noEngine": "Montiva รุ่นนี้ถูกสร้างขึ้นโดยไม่มีเอนจิน",
   "phoneEngine.wouldNotStart": "เอนจินของ Montiva เริ่มทำงานไม่ได้: {0}",
-  "phoneEngineFailed.body": "โปรเจกต์ของคุณไม่ได้รับผลกระทบ การติดตั้ง Montiva ใหม่มักแก้ปัญหานี้ได้ หากไม่หาย โปรดแจ้งที่ github.com/jub0t/Concat/issues พร้อมรุ่นโทรศัพท์ของคุณ",
+  "phoneEngineFailed.body": "โปรเจกต์ของคุณไม่ได้รับผลกระทบ การติดตั้ง Montiva ใหม่มักแก้ปัญหานี้ได้ หากไม่หาย โปรดแจ้งที่ github.com/montiva-build/Montiva/issues พร้อมรุ่นโทรศัพท์ของคุณ",
   "phoneEngineFailed.title": "Montiva เริ่มทำงานไม่ได้",
   "phoneExport.alreadyRunning": "กำลังส่งออกอยู่แล้ว",
   "phoneExport.cancelled": "ยกเลิกแล้ว",

@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "Không mở được dự án.",
   "phoneEngine.noEngine": "Bản Montiva này được tạo ra mà không có công cụ xử lý.",
   "phoneEngine.wouldNotStart": "Công cụ xử lý của Montiva không khởi động được: {0}",
-  "phoneEngineFailed.body": "Các dự án của bạn vẫn nguyên vẹn. Cài đặt lại Montiva thường khắc phục được; nếu không, hãy báo tại github.com/jub0t/Concat/issues kèm kiểu máy điện thoại của bạn.",
+  "phoneEngineFailed.body": "Các dự án của bạn vẫn nguyên vẹn. Cài đặt lại Montiva thường khắc phục được; nếu không, hãy báo tại github.com/montiva-build/Montiva/issues kèm kiểu máy điện thoại của bạn.",
   "phoneEngineFailed.title": "Montiva không khởi động được",
   "phoneExport.alreadyRunning": "Một bản xuất đang chạy.",
   "phoneExport.cancelled": "Đã hủy",

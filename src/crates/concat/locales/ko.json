@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "프로젝트를 열지 못했습니다.",
   "phoneEngine.noEngine": "이 Montiva 빌드는 엔진 없이 만들어졌습니다.",
   "phoneEngine.wouldNotStart": "Montiva 엔진을 시작하지 못했습니다. {0}",
-  "phoneEngineFailed.body": "프로젝트는 그대로입니다. Montiva을 다시 설치하면 대개 해결됩니다. 그래도 안 되면 휴대폰 모델과 함께 github.com/jub0t/Concat/issues 로 알려 주세요.",
+  "phoneEngineFailed.body": "프로젝트는 그대로입니다. Montiva을 다시 설치하면 대개 해결됩니다. 그래도 안 되면 휴대폰 모델과 함께 github.com/montiva-build/Montiva/issues 로 알려 주세요.",
   "phoneEngineFailed.title": "Montiva을 시작할 수 없습니다",
   "phoneExport.alreadyRunning": "내보내기가 이미 진행 중입니다.",
   "phoneExport.cancelled": "취소됨",

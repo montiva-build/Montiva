@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "Projekt se nije otvorio.",
   "phoneEngine.noEngine": "Ova verzija aplikacije Montiva izrađena je bez svog mehanizma.",
   "phoneEngine.wouldNotStart": "Mehanizam aplikacije Montiva nije se pokrenuo: {0}",
-  "phoneEngineFailed.body": "Tvoji projekti su netaknuti. Ponovna instalacija aplikacije Montiva obično to riješi; ako ne, prijavi na github.com/jub0t/Concat/issues uz model svog telefona.",
+  "phoneEngineFailed.body": "Tvoji projekti su netaknuti. Ponovna instalacija aplikacije Montiva obično to riješi; ako ne, prijavi na github.com/montiva-build/Montiva/issues uz model svog telefona.",
   "phoneEngineFailed.title": "Montiva se ne može pokrenuti",
   "phoneExport.alreadyRunning": "Izvoz je već u tijeku.",
   "phoneExport.cancelled": "Otkazano",

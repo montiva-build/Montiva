@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "Проект не открылся.",
   "phoneEngine.noEngine": "Эта сборка Montiva создана без движка.",
   "phoneEngine.wouldNotStart": "Движок Montiva не запустился: {0}",
-  "phoneEngineFailed.body": "Ваши проекты не затронуты. Обычно помогает переустановка Montiva; если не помогло, сообщите на github.com/jub0t/Concat/issues и укажите модель телефона.",
+  "phoneEngineFailed.body": "Ваши проекты не затронуты. Обычно помогает переустановка Montiva; если не помогло, сообщите на github.com/montiva-build/Montiva/issues и укажите модель телефона.",
   "phoneEngineFailed.title": "Montiva не запускается",
   "phoneExport.alreadyRunning": "Экспорт уже выполняется.",
   "phoneExport.cancelled": "Отменено",

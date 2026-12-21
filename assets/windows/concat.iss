@@ -37,9 +37,9 @@ AppName=Montiva
 AppVersion={#Version}
 AppVerName=Montiva {#Version}
 AppPublisher=Montiva
-AppPublisherURL=https://github.com/jub0t/Concat
-AppSupportURL=https://github.com/jub0t/Concat/issues
-AppUpdatesURL=https://github.com/jub0t/Concat/releases
+AppPublisherURL=https://github.com/montiva-build/Montiva
+AppSupportURL=https://github.com/montiva-build/Montiva/issues
+AppUpdatesURL=https://github.com/montiva-build/Montiva/releases
 DefaultDirName={autopf}\Montiva
 DefaultGroupName=Montiva
 DisableProgramGroupPage=yes
@@ -109,14 +109,14 @@ Source: "{#Stage}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs crea
 Source: "..\icons\montiva.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Montiva"; Filename: "{app}\concat.exe"; IconFilename: "{app}\montiva.ico"
+Name: "{autoprograms}\Montiva"; Filename: "{app}\montiva.exe"; IconFilename: "{app}\montiva.ico"
 ; The way in when a graphics driver draws the window as coloured squares:
 ; it turns off Settings > General > Draw on the GPU, which that window hides.
-Name: "{autoprograms}\Montiva (safe graphics)"; Filename: "{app}\concat.exe"; Parameters: "--software"; IconFilename: "{app}\montiva.ico"
-Name: "{autodesktop}\Montiva"; Filename: "{app}\concat.exe"; IconFilename: "{app}\montiva.ico"; Tasks: desktopicon
+Name: "{autoprograms}\Montiva (safe graphics)"; Filename: "{app}\montiva.exe"; Parameters: "--software"; IconFilename: "{app}\montiva.ico"
+Name: "{autodesktop}\Montiva"; Filename: "{app}\montiva.exe"; IconFilename: "{app}\montiva.ico"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\concat.exe"; Description: "{cm:LaunchProgram,Montiva}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\montiva.exe"; Description: "{cm:LaunchProgram,Montiva}"; Flags: nowait postinstall skipifsilent
 
 [CustomMessages]
 ; In English for every language: the vendored translations stay verbatim.

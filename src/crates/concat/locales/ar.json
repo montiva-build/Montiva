@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "تعذّر فتح المشروع.",
   "phoneEngine.noEngine": "تم إنشاء هذا الإصدار من Montiva بدون محركه.",
   "phoneEngine.wouldNotStart": "تعذّر تشغيل محرك Montiva: {0}",
-  "phoneEngineFailed.body": "مشاريعك سليمة. عادةً تحل إعادة تثبيت Montiva هذه المشكلة؛ وإن لم تحلّها، أبلغ عنها على github.com/jub0t/Concat/issues مع طراز هاتفك.",
+  "phoneEngineFailed.body": "مشاريعك سليمة. عادةً تحل إعادة تثبيت Montiva هذه المشكلة؛ وإن لم تحلّها، أبلغ عنها على github.com/montiva-build/Montiva/issues مع طراز هاتفك.",
   "phoneEngineFailed.title": "تعذّر تشغيل Montiva",
   "phoneExport.alreadyRunning": "هناك عملية تصدير قيد التشغيل بالفعل.",
   "phoneExport.cancelled": "أُلغي",

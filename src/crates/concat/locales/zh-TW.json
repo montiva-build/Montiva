@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "無法開啟專案。",
   "phoneEngine.noEngine": "此版本的 Montiva 在建置時未包含引擎。",
   "phoneEngine.wouldNotStart": "Montiva 的引擎無法啟動：{0}",
-  "phoneEngineFailed.body": "你的專案並未受到影響。重新安裝 Montiva 通常可以解決此問題；若無法解決，請到 github.com/jub0t/Concat/issues 回報，並附上你的手機型號。",
+  "phoneEngineFailed.body": "你的專案並未受到影響。重新安裝 Montiva 通常可以解決此問題；若無法解決，請到 github.com/montiva-build/Montiva/issues 回報，並附上你的手機型號。",
   "phoneEngineFailed.title": "Montiva 無法啟動",
   "phoneExport.alreadyRunning": "已有匯出正在進行。",
   "phoneExport.cancelled": "已取消",

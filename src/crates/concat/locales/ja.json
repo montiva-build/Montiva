@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "プロジェクトを開けませんでした。",
   "phoneEngine.noEngine": "この Montiva はエンジンなしでビルドされています。",
   "phoneEngine.wouldNotStart": "Montiva のエンジンを起動できませんでした: {0}",
-  "phoneEngineFailed.body": "プロジェクトには影響ありません。Montiva を再インストールすると、たいてい解決します。直らない場合は、端末の機種名を添えて github.com/jub0t/Concat/issues までご報告ください。",
+  "phoneEngineFailed.body": "プロジェクトには影響ありません。Montiva を再インストールすると、たいてい解決します。直らない場合は、端末の機種名を添えて github.com/montiva-build/Montiva/issues までご報告ください。",
   "phoneEngineFailed.title": "Montiva を起動できません",
   "phoneExport.alreadyRunning": "書き出しはすでに実行中です。",
   "phoneExport.cancelled": "キャンセルしました",

@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "Проєкт не відкрився.",
   "phoneEngine.noEngine": "Ця збірка Montiva створена без рушія.",
   "phoneEngine.wouldNotStart": "Рушій Montiva не запустився: {0}",
-  "phoneEngineFailed.body": "Ваші проєкти не постраждали. Зазвичай допомагає перевстановлення Montiva; якщо ні, повідомте на github.com/jub0t/Concat/issues із зазначенням моделі телефона.",
+  "phoneEngineFailed.body": "Ваші проєкти не постраждали. Зазвичай допомагає перевстановлення Montiva; якщо ні, повідомте на github.com/montiva-build/Montiva/issues із зазначенням моделі телефона.",
   "phoneEngineFailed.title": "Montiva не запускається",
   "phoneExport.alreadyRunning": "Експорт уже триває.",
   "phoneExport.cancelled": "Скасовано",

@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "Proyek tidak dapat dibuka.",
   "phoneEngine.noEngine": "Build Montiva ini dibuat tanpa mesinnya.",
   "phoneEngine.wouldNotStart": "Mesin Montiva tidak dapat dimulai: {0}",
-  "phoneEngineFailed.body": "Proyek Anda aman. Memasang ulang Montiva biasanya mengatasi ini; jika tidak, laporkan di github.com/jub0t/Concat/issues beserta model ponsel Anda.",
+  "phoneEngineFailed.body": "Proyek Anda aman. Memasang ulang Montiva biasanya mengatasi ini; jika tidak, laporkan di github.com/montiva-build/Montiva/issues beserta model ponsel Anda.",
   "phoneEngineFailed.title": "Montiva tidak dapat dimulai",
   "phoneExport.alreadyRunning": "Sebuah ekspor sedang berjalan.",
   "phoneExport.cancelled": "Dibatalkan",

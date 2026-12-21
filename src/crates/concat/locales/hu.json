@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "A projekt nem nyílt meg.",
   "phoneEngine.noEngine": "A Montiva ezen változata a motorja nélkül készült.",
   "phoneEngine.wouldNotStart": "A Montiva motorja nem indult el: {0}",
-  "phoneEngineFailed.body": "A projektjeid érintetlenek. A Montiva újratelepítése általában megoldja; ha nem, jelezd a github.com/jub0t/Concat/issues oldalon a telefonod típusával.",
+  "phoneEngineFailed.body": "A projektjeid érintetlenek. A Montiva újratelepítése általában megoldja; ha nem, jelezd a github.com/montiva-build/Montiva/issues oldalon a telefonod típusával.",
   "phoneEngineFailed.title": "A Montiva nem tud elindulni",
   "phoneExport.alreadyRunning": "Már fut egy exportálás.",
   "phoneExport.cancelled": "Megszakítva",

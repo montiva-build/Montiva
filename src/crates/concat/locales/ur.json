@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "پروجیکٹ نہیں کھلا۔",
   "phoneEngine.noEngine": "Montiva کا یہ ورژن اپنے انجن کے بغیر بنایا گیا ہے۔",
   "phoneEngine.wouldNotStart": "Montiva کا انجن شروع نہیں ہوا: {0}",
-  "phoneEngineFailed.body": "آپ کے پروجیکٹس محفوظ ہیں۔ Montiva دوبارہ انسٹال کرنے سے عموماً یہ ٹھیک ہو جاتا ہے؛ نہ ہو تو اپنے فون کے ماڈل کے ساتھ github.com/jub0t/Concat/issues پر بتائیں۔",
+  "phoneEngineFailed.body": "آپ کے پروجیکٹس محفوظ ہیں۔ Montiva دوبارہ انسٹال کرنے سے عموماً یہ ٹھیک ہو جاتا ہے؛ نہ ہو تو اپنے فون کے ماڈل کے ساتھ github.com/montiva-build/Montiva/issues پر بتائیں۔",
   "phoneEngineFailed.title": "Montiva شروع نہیں ہو رہا",
   "phoneExport.alreadyRunning": "ایک ایکسپورٹ پہلے ہی چل رہا ہے۔",
   "phoneExport.cancelled": "منسوخ ہو گیا",

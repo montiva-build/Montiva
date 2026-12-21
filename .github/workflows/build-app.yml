@@ -1018,7 +1018,7 @@ jobs:
           $name = "Concat-$env:VERSION-windows-${{ matrix.arch }}"
           $dir = "stage\$name"
           New-Item -ItemType Directory -Force $dir | Out-Null
-          Copy-Item "src\target\${{ matrix.target }}\app\concat.exe" $dir
+          Copy-Item "src\target\${{ matrix.target }}\app\concat.exe" "$dir\montiva.exe"
           Copy-Item "$env:FFMPEG_DIR\bin\*.dll" $dir
           Copy-Item "$env:ORT_DIR\lib\*.dll" $dir
           # whisper's DLLs and its CPU modules, one per x86_64 generation
@@ -1106,7 +1106,7 @@ jobs:
             Where-Object { (Get-AuthenticodeSignature $_.FullName).Status -ne "Valid" }
           foreach ($file in $unsigned) {
             & $signtool.FullName sign /sha1 $cert.Thumbprint /s My /fd SHA256 `
-              /tr http://timestamp.digicert.com /td SHA256 /d Concat $file.FullName
+              /tr http://timestamp.digicert.com /td SHA256 /d Montiva $file.FullName
             if ($LASTEXITCODE -ne 0) { throw "signtool failed on $($file.Name)" }
           }
           Write-Host "Signed $(@($unsigned).Count) files."
@@ -1152,6 +1152,23 @@ jobs:
           Write-Host "SDE at $sde"
           scripts/ci/smoke-windows.ps1 -Bundle "stage\Concat-$env:VERSION-windows-x86_64" -Sde $sde
 
+      # The export the smoke run keeps beside the binary: out of the bundle,
+      # because an installer should not put a test video on someone's disk,
+      # and beside the installers instead, where "Publish Montiva" finds it
+      # and puts it on the release.
+      - name: Keep the export for the release (Windows)
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $kept = "stage\Concat-$env:VERSION-windows-${{ matrix.arch }}\montiva-smoke-export.mp4"
+          if (-not (Test-Path $kept)) { throw "the smoke export is not beside the binary: $kept" }
+          Move-Item -Force $kept "stage\montiva-smoke-export.mp4"
+          $mp4 = Get-Item "stage\montiva-smoke-export.mp4"
+          Write-Host "the export for the release: $($mp4.Name), $($mp4.Length) bytes"
+
       # Every x86_64 binary in the folder, disassembled and counted for
       # instructions an Ivy Bridge does not have, against what
       # scripts/ci/isa-allow.txt allows each one. See scripts/ci/isa-scan.sh.
@@ -1180,7 +1197,7 @@ jobs:
           function Sign($file) {
             if (-not $env:SIGNING_THUMBPRINT) { return }
             & $env:SIGNTOOL sign /sha1 $env:SIGNING_THUMBPRINT /s My /fd SHA256 `
-              /tr http://timestamp.digicert.com /td SHA256 /d Concat $file
+              /tr http://timestamp.digicert.com /td SHA256 /d Montiva $file
             if ($LASTEXITCODE -ne 0) { throw "signtool failed on $file" }
           }
           # The installer, from that folder: Inno Setup, which the x64
@@ -1219,6 +1236,6 @@ jobs:
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Concat-${{ matrix.platform }}-${{ matrix.arch }}
+          name: Montiva-${{ matrix.platform }}-${{ matrix.arch }}
           path: stage/*
           if-no-files-found: error

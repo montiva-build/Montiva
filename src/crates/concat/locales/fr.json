@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "Le projet n'a pas pu s'ouvrir.",
   "phoneEngine.noEngine": "Cette version de Montiva a été créée sans son moteur.",
   "phoneEngine.wouldNotStart": "Le moteur de Montiva n'a pas démarré : {0}",
-  "phoneEngineFailed.body": "Vos projets sont intacts. Réinstaller Montiva règle généralement le problème ; sinon, signalez-le sur github.com/jub0t/Concat/issues avec le modèle de votre téléphone.",
+  "phoneEngineFailed.body": "Vos projets sont intacts. Réinstaller Montiva règle généralement le problème ; sinon, signalez-le sur github.com/montiva-build/Montiva/issues avec le modèle de votre téléphone.",
   "phoneEngineFailed.title": "Montiva ne peut pas démarrer",
   "phoneExport.alreadyRunning": "Un export est déjà en cours.",
   "phoneExport.cancelled": "Annulé",

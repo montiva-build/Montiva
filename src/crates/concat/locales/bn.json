@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "প্রজেক্ট খোলেনি।",
   "phoneEngine.noEngine": "Montiva-এর এই সংস্করণ তার ইঞ্জিন ছাড়া বানানো হয়েছে।",
   "phoneEngine.wouldNotStart": "Montiva-এর ইঞ্জিন চালু হয়নি: {0}",
-  "phoneEngineFailed.body": "আপনার প্রজেক্টে হাত পড়েনি। Montiva আবার ইনস্টল করলে সাধারণত এটি ঠিক হয়; না হলে ফোনের মডেলসহ github.com/jub0t/Concat/issues-এ জানান।",
+  "phoneEngineFailed.body": "আপনার প্রজেক্টে হাত পড়েনি। Montiva আবার ইনস্টল করলে সাধারণত এটি ঠিক হয়; না হলে ফোনের মডেলসহ github.com/montiva-build/Montiva/issues-এ জানান।",
   "phoneEngineFailed.title": "Montiva চালু হচ্ছে না",
   "phoneExport.alreadyRunning": "একটি এক্সপোর্ট আগেই চলছে।",
   "phoneExport.cancelled": "বাতিল হয়েছে",

@@ -580,7 +580,7 @@
   "phoneEditor.wouldNotOpen": "הפרויקט לא נפתח.",
   "phoneEngine.noEngine": "הגרסה הזו של Montiva נבנתה בלי המנוע שלה.",
   "phoneEngine.wouldNotStart": "המנוע של Montiva לא התחיל: {0}",
-  "phoneEngineFailed.body": "הפרויקטים שלך לא נפגעו. התקנה מחדש של Montiva בדרך כלל פותרת את זה; אם לא, דווח ב-github.com/jub0t/Concat/issues יחד עם דגם הטלפון שלך.",
+  "phoneEngineFailed.body": "הפרויקטים שלך לא נפגעו. התקנה מחדש של Montiva בדרך כלל פותרת את זה; אם לא, דווח ב-github.com/montiva-build/Montiva/issues יחד עם דגם הטלפון שלך.",
   "phoneEngineFailed.title": "Montiva לא מצליח להתחיל",
   "phoneExport.alreadyRunning": "ייצוא כבר רץ.",
   "phoneExport.cancelled": "בוטל",
