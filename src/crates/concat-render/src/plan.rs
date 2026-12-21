@@ -243,6 +243,11 @@ pub struct PlannedLayer {
     /// so a one-shot look can size itself to however long the clip has
     /// been on screen instead of the timeline's absolute clock.
     pub clip_start: Rational,
+    /// How long the clip runs, in seconds: `frame.duration` in a shader,
+    /// so a one-shot look can size itself to the whole clip rather than to
+    /// the part of it already on screen. Zero where the layer has no clip
+    /// of its own.
+    pub clip_len: f64,
     /// The track the layer sits on, bottom-most zero: every layer on a
     /// lower track is under it, and a treatment names the track it sits
     /// above.
@@ -311,6 +316,7 @@ impl PlannedLayer {
         PlannedLayer {
             clip,
             clip_start: Rational::ZERO,
+            clip_len: 0.0,
             track: 0,
             media: PathBuf::new(),
             source_time: Rational::ZERO,
@@ -926,6 +932,7 @@ pub fn plan_frame(timeline: &Timeline, time: Rational) -> FramePlan {
         layers.push(PlannedLayer {
             clip: clip_id,
             clip_start: clip.start,
+            clip_len: clip.duration.as_f64(),
             track,
             media: clip.media.path.clone(),
             source_time,

@@ -207,16 +207,19 @@ const LAID_DOWN: [(&str, &str, &str); 6] = [
     ("transition", "concat.crossfade", "Crossfade"),
 ];
 
-/// The scene the export proves: the added packages on the clip, and an
-/// imported caption track that a caption style is then picked for.
+/// The scene the export proves: the added packages on the clip, and two
+/// imported caption tracks, each with a style picked for it.
 ///
 /// The captions are placed the way an SRT import places them - one command,
-/// one lane, a look of its own - and the style is picked with that track on
-/// the timeline. Every cue of it must come out in the picked style, which is
-/// what a pick that only remembered itself never did: the run fails, naming
-/// the count, if any cue is left in the look it was imported in. It is
-/// checked before the export starts, so a slow renderer costs the check
-/// nothing.
+/// one lane, a look of its own - and a style is picked with that track
+/// selected, so it lands on that lane and no other. Two lanes, because the
+/// two styles prove different things: Bounce is a look, and Typewriter is a
+/// look and an effect, and a picture that showed one would say nothing
+/// about the other. Every cue of each must come out in its lane's style,
+/// which is what a pick that only remembered itself never did: the run
+/// fails, naming the count, if any cue is left in the look it was imported
+/// in. It is checked before the export starts, so a slow renderer costs the
+/// check nothing.
 fn style_scene(studio: &mut crate::studio::Studio) {
     // Nothing selected: what a person has when they import a subtitle file
     // and pick a style for it, and what the run means to prove.
@@ -231,6 +234,12 @@ fn style_scene(studio: &mut crate::studio::Studio) {
     let Some(bounce) = concat_host::caption_styles::find(dirs, "concat.bounce") else {
         fail("the Bounce caption style is not installed");
     };
+    let Some(typewriter) = concat_host::caption_styles::find(dirs, "concat.typewriter") else {
+        fail("the Typewriter caption style is not installed");
+    };
+    // Two words a cue, so a line that lost its last word would show in the
+    // picture rather than pass for a complete one, and one cue after the
+    // other so the two lanes never cover each other on screen.
     let cue = |start: f64, words: &str| Cue {
         start: doc_view::tick(start),
         len: doc_view::len(2.0),
@@ -238,14 +247,43 @@ fn style_scene(studio: &mut crate::studio::Studio) {
         times: Vec::new(),
         heard: None,
     };
-    let _ = studio.apply(Command::PlaceCaptions {
-        cues: vec![cue(0.5, "first line"), cue(3.0, "second line")],
-        look: CaptionLook::of(&classic.title(0.09), 0.3),
-        lane: None,
-    });
-    studio.apply_caption_style("concat.bounce");
-    let want = bounce.title(0.09).font_weight;
-    let (mut cues, mut styled) = (0usize, 0usize);
+    let imported = CaptionLook::of(&classic.title(0.09), 0.3);
+    let caption_lanes = |studio: &crate::studio::Studio| -> Vec<_> {
+        doc_view::lanes(studio.doc())
+            .into_iter()
+            .filter(|lane| {
+                doc_view::lane(studio.doc(), *lane).is_some_and(|lane| lane.captions.is_some())
+            })
+            .collect()
+    };
+    for (start, words, style) in [
+        (0.5, "first line", "concat.bounce"),
+        (2.7, "second line", "concat.typewriter"),
+    ] {
+        let before = caption_lanes(studio);
+        let _ = studio.apply(Command::PlaceCaptions {
+            cues: vec![cue(start, words)],
+            look: imported.clone(),
+            lane: None,
+        });
+        let Some(lane) = caption_lanes(studio)
+            .into_iter()
+            .find(|lane| !before.contains(lane))
+        else {
+            fail("the cue the run placed is on no new caption lane");
+        };
+        let Some((id, _)) = doc_view::on_lane(studio.doc(), lane).next() else {
+            fail("the cue the run placed is not on its lane");
+        };
+        // The pick lands on the lane the selection is on, as it does for a
+        // person with that cue selected.
+        studio.selection = vec![id.to_string()];
+        studio.apply_caption_style(style);
+    }
+    studio.selection.clear();
+    let want_bounce = bounce.title(0.09).font_weight;
+    let want_typing = typewriter.title(0.09).font_weight;
+    let (mut cues, mut looked, mut typed, mut wearing, mut thin) = (0, 0, 0, 0, 0);
     for lane in doc_view::lanes(studio.doc()) {
         if doc_view::lane(studio.doc(), lane).is_none_or(|lane| lane.captions.is_none()) {
             continue;
@@ -255,42 +293,11 @@ fn style_scene(studio: &mut crate::studio::Studio) {
                 continue;
             };
             cues += 1;
-            if title.font_weight == want {
-                styled += 1;
-            }
-        }
-    }
-    if cues == 0 {
-        fail("the captions the run placed are on no caption lane");
-    }
-    if styled != cues {
-        fail(&format!(
-            "the picked caption style reached {styled} of the {cues} cues of the imported track"
-        ));
-    }
-    log::info!("smoke: the picked caption style reached all {cues} cues of the imported track");
-
-    // The one style that does more than a look: picked, every cue must come
-    // out in its look and wearing its effect, which is what types the line
-    // on. A style that failed to put the effect there would look like any
-    // other, and nothing would say so.
-    let Some(typewriter) = concat_host::caption_styles::find(&studio.host.dirs, "concat.typewriter") else {
-        fail("the Typewriter caption style is not installed");
-    };
-    studio.apply_caption_style("concat.typewriter");
-    let typing = typewriter.title(0.09).font_weight;
-    let (mut seen, mut looked, mut wearing) = (0usize, 0usize, 0usize);
-    for lane in doc_view::lanes(studio.doc()) {
-        if doc_view::lane(studio.doc(), lane).is_none_or(|lane| lane.captions.is_none()) {
-            continue;
-        }
-        for (_, item) in doc_view::on_lane(studio.doc(), lane) {
-            let Some(title) = doc_view::title(item) else {
-                continue;
-            };
-            seen += 1;
-            if title.font_weight == typing {
+            if title.font_weight == want_bounce {
                 looked += 1;
+            }
+            if title.font_weight == want_typing {
+                typed += 1;
             }
             if item
                 .effects
@@ -300,15 +307,29 @@ fn style_scene(studio: &mut crate::studio::Studio) {
             {
                 wearing += 1;
             }
+            if title.content.split_whitespace().count() < 2 {
+                thin += 1;
+            }
         }
     }
-    if looked != seen || wearing != seen {
+    if cues == 0 {
+        fail("the captions the run placed are on no caption lane");
+    }
+    if thin > 0 {
+        fail(&format!("{thin} of the {cues} cues carry fewer than two words"));
+    }
+    if looked != 1 || typed != 1 {
         fail(&format!(
-            "the Typewriter style reached {looked} looks and {wearing} effects of {seen} cues"
+            "the picks reached {looked} cues of Bounce and {typed} of Typewriter, of {cues}"
+        ));
+    }
+    if wearing != 1 {
+        fail(&format!(
+            "the Typewriter effect is on {wearing} of the {cues} cues, and must be on its own one"
         ));
     }
     log::info!(
-        "smoke: the Typewriter style reached all {seen} cues, look and effect, and the export renders them"
+        "smoke: a lane each for Bounce and Typewriter, the pick on every cue, and the Typewriter effect on its own"
     );
 }
 

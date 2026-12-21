@@ -1,6 +1,7 @@
-# The line types itself on, a word at a time, from the cue's first frame.
-# The only style that carries an effect: what it does is a reveal over the
-# line's own words, which a look cannot say.
+# The line types itself on, a word at a time, from the cue's first frame,
+# and the last word always lands before the cue does. The only style that
+# carries an effect: what it does is a reveal over the line's own words,
+# which a look cannot say.
 format = 1
 
 [caption]

@@ -6,7 +6,7 @@ name = "Typewriter"
 kind = "effect"
 category = "Stylize"
 order = 43
-description = "The line types itself on, word by word, from the cue's first frame. Meant for captions: on anything else it changes nothing."
+description = "The line types itself on, word by word, from the cue's first frame, and finishes before the cue ends however long it is. Meant for captions: on anything else it changes nothing."
 
 [[param]]
 key = "seconds"

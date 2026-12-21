@@ -72,6 +72,10 @@ struct Frame {
     /// stack, a synthesized ground - carry zero here always, which reads
     /// as "just started" forever; a look that only loops is unaffected.
     clip_time: f32,
+    /// How long that clip runs, in seconds - zero where there is no clip
+    /// of its own. A one-shot look that has to be over before the clip is
+    /// sizes itself by this instead of by a fixed number of seconds.
+    duration: f32,
 }
 
 @group(0) @binding(0) var source: texture_2d<f32>;

@@ -187,6 +187,7 @@ struct Frame {
     time: f32,
     intensity: f32,
     clip_time: f32,
+    duration: f32,
 }
 
 struct Params {
@@ -2581,7 +2582,9 @@ impl WgpuCompositor {
                 continue;
             }
             // A treatment runs over whatever stack sits beneath it, but it
-            // is a clip of its own: `clip_time` counts from its start.
+            // is a clip of its own: `clip_time` counts from its start. What
+            // it runs over is the stack, not a picture with a length of its
+            // own, so nothing here reads `frame.duration`.
             let treated = self.run_passes(
                 width,
                 height,
@@ -2589,6 +2592,7 @@ impl WgpuCompositor {
                 &treatment.effects,
                 seconds,
                 treatment.start as f32,
+                0.0,
             );
             ground = Some(if strength >= 1.0 {
                 treated
@@ -2650,6 +2654,7 @@ impl WgpuCompositor {
                 &layer.effects,
                 seconds,
                 clip_start,
+                layer.clip_len as f32,
             );
             (
                 geometry.fitted,
@@ -2667,6 +2672,7 @@ impl WgpuCompositor {
                     &layer.effects,
                     seconds,
                     clip_start,
+                    layer.clip_len as f32,
                 );
             }
             (
@@ -3035,7 +3041,7 @@ impl WgpuCompositor {
         self.used.values_mut().for_each(|used| *used = 0);
         self.composites += 1;
         let source = self.filled(side, colour);
-        let drawn = self.run_passes(side, side, source, passes, seconds, seconds);
+        let drawn = self.run_passes(side, side, source, passes, seconds, seconds, 0.0);
         self.middle_of(side, drawn)
     }
 
@@ -4304,6 +4310,7 @@ impl WgpuCompositor {
         passes: &[ShaderPass],
         time: f32,
         clip_start: f32,
+        clip_len: f32,
     ) -> usize {
         let mut current = source;
         let mut turns: [Option<usize>; 2] = [None, None];
@@ -4332,7 +4339,7 @@ impl WgpuCompositor {
                     (width, height),
                     (current, target),
                     pass,
-                    [time, time - clip_start],
+                    [time, time - clip_start, clip_len],
                     (lut_id, reveal_id),
                     &mut spare,
                 );
@@ -4349,7 +4356,7 @@ impl WgpuCompositor {
                 time,
                 pass.intensity,
                 time - clip_start,
-                0.0,
+                clip_len,
             ];
             let frame_bytes: Vec<u8> = frame_block.iter().flat_map(|v| v.to_le_bytes()).collect();
             self.queue.write_buffer(&shader.frame, 0, &frame_bytes);
@@ -4411,7 +4418,7 @@ impl WgpuCompositor {
         (width, height): (u32, u32),
         (layer, into): (usize, usize),
         pass: &ShaderPass,
-        [time, clip_time]: [f32; 2],
+        [time, clip_time, clip_len]: [f32; 3],
         (lut_id, reveal_id): (u64, u64),
         spare: &mut HashMap<(u32, u32), Vec<usize>>,
     ) {
@@ -4437,7 +4444,7 @@ impl WgpuCompositor {
             time,
             pass.intensity,
             clip_time,
-            0.0,
+            clip_len,
         ];
         let frame_bytes: Vec<u8> = frame_block.iter().flat_map(|v| v.to_le_bytes()).collect();
         self.queue.write_buffer(&shader.frame, 0, &frame_bytes);
