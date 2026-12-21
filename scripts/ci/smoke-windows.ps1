@@ -205,7 +205,17 @@ $exportStarted = Get-Date
 $exportFailed = $null
 try {
   Expect-Ok "concat.exe --smoke-export" $exe @("--smoke-export", $clip) $bare 300
-} catch { $exportFailed = $_ }
+} catch {
+  $exportFailed = $_
+  # Why it failed, as annotations the run page shows: the app's own last
+  # lines, which say which check it was rather than only the exit code.
+  $why = Find-Log $exportStarted
+  if ($why) {
+    foreach ($line in (Get-Content $why.FullName -Tail 30)) {
+      if ($line.Trim()) { Write-Host ("::error::" + ($line -replace '%', '%25' -replace "`r", '' -replace "`n", ' ')) }
+    }
+  }
+}
 
 # An export that lost its GPU device and finished on the CPU exits 0 - the
 # file a person would get is right - but the device should not have died:

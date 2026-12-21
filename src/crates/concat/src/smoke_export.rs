@@ -207,10 +207,11 @@ const LAID_DOWN: [(&str, &str, &str); 2] = [
 ///
 /// The captions are placed the way an SRT import places them - one command,
 /// one lane, a look of its own - and the style is picked with that track on
-/// the timeline. Every cue of it should come out in the picked style, which
-/// is what a pick that only remembered itself never did; the count is in the
-/// log rather than the step's verdict, since a slow export on a software
-/// renderer was failing the whole build before anyone could read it.
+/// the timeline. Every cue of it must come out in the picked style, which is
+/// what a pick that only remembered itself never did: the run fails, naming
+/// the count, if any cue is left in the look it was imported in. It is
+/// checked before the export starts, so a slow renderer costs the check
+/// nothing.
 fn style_scene(studio: &mut crate::studio::Studio) {
     // Nothing selected: what a person has when they import a subtitle file
     // and pick a style for it, and what the run means to prove.
@@ -255,16 +256,14 @@ fn style_scene(studio: &mut crate::studio::Studio) {
         }
     }
     if cues == 0 {
-        log::warn!("smoke: the captions the run placed are on no caption lane");
+        fail("the captions the run placed are on no caption lane");
     }
     if styled != cues {
-        log::warn!(
-            "smoke: the picked caption style reached {styled} of the {cues} cues of the imported track"
-        );
+        fail(&format!(
+            "the picked caption style reached {styled} of the {cues} cues of the imported track"
+        ));
     }
-    if styled == cues {
-        log::info!("smoke: the picked caption style reached all {cues} cues of the imported track");
-    }
+    log::info!("smoke: the picked caption style reached all {cues} cues of the imported track");
 
     // The one style that does more than a look: picked, every cue must come
     // out in its look and wearing its effect, which is what types the line
@@ -299,9 +298,9 @@ fn style_scene(studio: &mut crate::studio::Studio) {
         }
     }
     if looked != seen || wearing != seen {
-        log::warn!(
-            "smoke: the Typewriter style reached {looked} looks and {wearing} effects of {seen} cues"
-        );
+        fail(&format!(
+            "the Typewriter style reached {looked} looks and {wearing} effects of {seen} cues"
+        ));
     }
     log::info!(
         "smoke: the Typewriter style reached all {seen} cues, look and effect, and the export renders them"
