@@ -127,6 +127,28 @@ pub(crate) fn drive(clip: PathBuf) -> slint::Timer {
                             let secs = began.borrow().map_or(0.0, |at| at.elapsed().as_secs_f32());
                             match bytes {
                                 Some(bytes) if bytes > 0 => {
+                                    // The export travels beside the binary,
+                                    // inside the bundle CI uploads, so the
+                                    // picture can be looked at rather than
+                                    // only counted: the one place a change
+                                    // to how a title or an effect looks is
+                                    // ever seen before it ships.
+                                    if let Ok(exe) = std::env::current_exe()
+                                        && let Some(folder) = exe.parent()
+                                    {
+                                        match std::fs::copy(
+                                            &written,
+                                            folder.join("montiva-smoke-export.mp4"),
+                                        ) {
+                                            Ok(_) => log::info!(
+                                                "smoke: the export kept beside the binary, {}",
+                                                folder.join("montiva-smoke-export.mp4").display()
+                                            ),
+                                            Err(error) => {
+                                                log::warn!("smoke: the export was not kept: {error}")
+                                            }
+                                        }
+                                    }
                                     log::info!(
                                         "smoke: export finished in {secs:.1} s · {written} · {bytes} bytes"
                                     );
