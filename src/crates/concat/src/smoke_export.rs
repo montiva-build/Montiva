@@ -258,9 +258,9 @@ fn style_scene(studio: &mut crate::studio::Studio) {
     // pick makes: three cues, each with two words. Nothing here is
     // synthetic - what the run proves is what a person does with a file.
     let path = std::env::temp_dir().join("montiva-smoke-captions.srt");
-    let file = "1\n00:00:00,500 --> 00:00:02,400\nfirst line\n\n\
-                2\n00:00:02,600 --> 00:00:03,600\nsecond line\n\n\
-                3\n00:00:03,700 --> 00:00:04,600\nthird line\n";
+    let file = "1\n00:00:00,500 --> 00:00:02,400\nأهلاً بيك\n\n\
+                2\n00:00:02,600 --> 00:00:03,600\nكلام عربي\n\n\
+                3\n00:00:03,700 --> 00:00:04,600\nعلى الفيديو\n";
     if let Err(error) = std::fs::write(&path, file) {
         fail(&format!("the subtitle file was not written: {error}"));
     }
@@ -426,6 +426,68 @@ fn style_scene(studio: &mut crate::studio::Studio) {
     log::info!(
         "smoke: the subtitle file's {read} cues took the style with nothing selected, a clip, one cue and the whole track; the one action changed {everywhere} of {all}; and the {} styles are each their own",
         styles.len()
+    );
+    // The picture the release carries: two lines of Arabic, each in a style
+    // of its own on a lane of its own, one after the other so neither covers
+    // the other. What a person opening the export sees is that two styles
+    // are two styles, which is what this run was sent here to show.
+    let picture = [
+        ("1\n00:00:00,500 --> 00:00:02,100\nأهلاً بيك\n", "concat.flash"),
+        ("1\n00:00:02,700 --> 00:00:04,300\nعلى الفيديو\n", "concat.box"),
+    ];
+    // The checked file's cues come off first: the picture is the two below,
+    // and a caption lane left empty is the lane the first of them lands on.
+    let checked: Vec<concat_doc::model::ItemId> = cue_ids
+        .iter()
+        .filter_map(|id| doc_view::parse::<concat_doc::model::ItemId>(id))
+        .collect();
+    studio.apply(Command::RemoveClips {
+        items: checked,
+        ripple: false,
+    });
+    let mut picture_lanes: Vec<concat_doc::model::LaneId> = Vec::new();
+    for (index, (words, style)) in picture.iter().enumerate() {
+        let path = std::env::temp_dir().join(format!("montiva-smoke-picture-{index}.srt"));
+        if let Err(error) = std::fs::write(&path, words) {
+            fail(&format!("the picture's subtitle file was not written: {error}"));
+        }
+        let cues = match crate::panes::captions::read_subtitles(&path) {
+            Ok(cues) => cues,
+            Err(error) => fail(&format!("the picture's subtitle file was not read: {error}")),
+        };
+        let commands =
+            crate::panes::captions::srt_commands(cues, (0.09, 0.09 * scale), base.as_ref());
+        if commands.is_empty() {
+            fail("the picture's subtitle file placed no captions");
+        }
+        studio.apply(Command::Batch { commands });
+        let said = words.lines().nth(2).unwrap_or_default().trim().to_owned();
+        let lane = doc_view::lanes(studio.doc())
+            .into_iter()
+            .find(|lane| {
+                doc_view::lane(studio.doc(), *lane).is_some_and(|lane| lane.captions.is_some())
+                    && doc_view::on_lane(studio.doc(), *lane).any(|(_, item)| {
+                        doc_view::title(item).is_some_and(|title| title.content.contains(&said))
+                    })
+            })
+            .unwrap_or_else(|| fail(&format!("the picture's cue {said} is on no caption lane")));
+        if picture_lanes.contains(&lane) {
+            fail(&format!(
+                "the picture's cue {said} landed on a lane another of the picture's cues is on"
+            ));
+        }
+        picture_lanes.push(lane);
+        let Some((id, _)) = doc_view::on_lane(studio.doc(), lane).next() else {
+            fail("the picture's cue is not on its lane");
+        };
+        studio.selection = vec![id.to_string()];
+        studio.apply_caption_style(style);
+        studio.selection.clear();
+    }
+    log::info!(
+        "smoke: the export shows two Arabic lines in two styles, {} on one lane and {} on another",
+        picture[0].1,
+        picture[1].1
     );
 }
 
