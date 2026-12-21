@@ -75,6 +75,7 @@ const BUILTIN_SOURCES: &[&str] = &[
     include_str!("../caption-styles/concat.box/caption.toml"),
     include_str!("../caption-styles/concat.subtle/caption.toml"),
     include_str!("../caption-styles/concat.bounce/caption.toml"),
+    include_str!("../caption-styles/concat.typewriter/caption.toml"),
 ];
 
 /// One caption style, ready to place captions in.
@@ -95,6 +96,10 @@ pub struct CaptionPackage {
     pub size: f64,
     /// The look, as a caption's title with no words, at a size of one.
     pub look: Title,
+    /// An effect the style puts on every caption it is worn by, by package
+    /// id: what a style does that a look cannot say - a line that types
+    /// itself on. None for every style but that one.
+    pub effect: Option<String>,
     /// Whether it ships with the app.
     pub builtin: bool,
     /// The folder it was read from, for one installed.
@@ -231,8 +236,16 @@ impl CaptionPackage {
                 .transpose()
                 .map_err(&fail)?,
         };
+        let effect = match file.effect {
+            Some(table) if table.id.trim().is_empty() => {
+                return Err(fail("effect.id: an effect is named by a package id".to_owned()));
+            }
+            Some(table) => Some(table.id),
+            None => None,
+        };
         Ok(CaptionPackage {
             id: id.clone(),
+            effect,
             name_key: file.caption.name_key,
             names: file.caption.names,
             samples: file.caption.samples,
@@ -383,9 +396,18 @@ struct File {
     #[serde(default)]
     words: WordsTable,
     #[serde(default)]
+    effect: Option<EffectTable>,
+    #[serde(default)]
     motion: Option<MotionTable>,
     #[serde(default)]
     variety: Option<VarietyTable>,
+}
+
+/// The effect a style brings, if it brings one.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct EffectTable {
+    id: String,
 }
 
 #[derive(Deserialize)]
@@ -635,7 +657,7 @@ mod tests {
     #[test]
     fn every_built_in_loads_and_classic_is_first_and_plain() {
         let builtins = builtins();
-        assert_eq!(builtins.len(), 7);
+        assert_eq!(builtins.len(), 9);
         assert_eq!(builtins[0].id, CLASSIC);
         assert!(builtins[0].look.word_looks.is_none(), "classic is plain");
         for package in builtins {
@@ -667,6 +689,27 @@ mod tests {
                 .as_ref()
                 .is_some_and(|l| l.variety.is_some())
         }));
+    }
+
+    /// The one style that does more than a look says so, and every other
+    /// style brings none: what makes the line type itself on is an effect
+    /// on the caption, and a style that named none would look like any
+    /// other while doing nothing.
+    #[test]
+    fn the_typewriter_style_brings_its_effect_and_the_rest_bring_none() {
+        let builtins = builtins();
+        let typewriter = builtins
+            .iter()
+            .find(|package| package.id == "concat.typewriter")
+            .expect("the typewriter style ships");
+        assert_eq!(typewriter.effect.as_deref(), Some("concat.typewriter"));
+        assert!(
+            typewriter.look.word_looks.is_none(),
+            "the whole line is painted, so its words are all in the reveal map"
+        );
+        for package in builtins.iter().filter(|p| p.id != "concat.typewriter") {
+            assert_eq!(package.effect, None, "{}", package.id);
+        }
     }
 
     const OWN: &str = r##"
@@ -783,9 +826,9 @@ order = "shuffle"
         );
         assert_eq!(errors.len(), 1, "{errors:?}");
         let every = all(&dirs);
-        assert_eq!(every.len(), 8);
+        assert_eq!(every.len(), 10);
         assert_eq!(every[0].id, CLASSIC);
-        assert_eq!(every[7].id, "someone.bold");
+        assert_eq!(every[9].id, "someone.bold");
         assert!(find(&dirs, "someone.bold").is_some());
         assert!(find(&dirs, "concat.pop").is_some());
         assert!(find(&dirs, "nobody.none").is_none());

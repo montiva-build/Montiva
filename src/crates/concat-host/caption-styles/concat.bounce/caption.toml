@@ -3,6 +3,7 @@
 format = 1
 
 [caption]
+name_key = "captionStyle.bounce"
 id = "concat.bounce"
 [caption.names]
 en = "Bounce"

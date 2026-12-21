@@ -1,0 +1,30 @@
+# The line types itself on, a word at a time, from the cue's first frame.
+# The only style that carries an effect: what it does is a reveal over the
+# line's own words, which a look cannot say.
+format = 1
+
+[caption]
+name_key = "captionStyle.typewriter"
+id = "concat.typewriter"
+[caption.names]
+en = "Typewriter"
+
+[caption.samples]
+ar = "تتكتب\nكلمة ورا كلمة"
+en = "Types on\nword by word"
+
+[effect]
+id = "concat.typewriter"
+
+[layout]
+chars_per_line = 32
+lines = 1
+max_seconds = 4.0
+
+[look]
+font_family = "Hanken Grotesk"
+font_weight = 700
+color = "#ffffff"
+outline = "#000000"
+outline_width = 0.005
+shadow = true

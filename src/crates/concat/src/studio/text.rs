@@ -458,8 +458,84 @@ impl Studio {
                 self.apply(Command::Batch { commands });
             }
         }
+        self.sync_caption_effects_for(package.effect.clone());
+    }
+
+    /// The effect the picked caption style brings, if it brings one.
+    fn picked_caption_effect(&self) -> Option<String> {
+        let id = self.prefs.caption_look.as_deref()?;
+        concat_host::caption_styles::find(&self.host.dirs, id)?.effect
+    }
+
+    /// Puts the picked style's effect on the captions, and takes off the one
+    /// a style before it put there: a line that types itself on is the whole
+    /// of what a style can do that a look cannot say, and a style with none
+    /// must not leave the last one's behind. Every caption lane, since that
+    /// is what a style is for; nothing at all when nothing needs changing.
+    pub fn sync_caption_effects(&mut self) {
+        let wanted = self.picked_caption_effect();
+        self.sync_caption_effects_for(wanted);
+    }
+
+    /// [`Studio::sync_caption_effects`], for a style named rather than picked:
+    /// what placing and picking know and the preferences do not yet.
+    fn sync_caption_effects_for(&mut self, wanted: Option<String>) {
+        let want = wanted.as_deref();
+        let mut commands = Vec::new();
+        for lane in doc_view::lanes(self.doc()) {
+            if doc_view::lane(self.doc(), lane).is_none_or(|lane| lane.captions.is_none()) {
+                continue;
+            }
+            for (id, item) in doc_view::on_lane(self.doc(), lane) {
+                if doc_view::title(item).is_none() {
+                    continue;
+                }
+                let worn: Vec<&str> = item
+                    .effects
+                    .iter()
+                    .filter_map(|entry| entry.known())
+                    .map(|effect| effect.package.as_str())
+                    .filter(|package| CAPTION_EFFECTS.contains(package))
+                    .collect();
+                let settled = worn.len() == usize::from(want.is_some())
+                    && want.is_none_or(|package| worn.contains(&package));
+                if settled {
+                    continue;
+                }
+                let mut effects: Vec<model::Effect> = item
+                    .effects
+                    .iter()
+                    .filter_map(|entry| entry.known().cloned())
+                    .filter(|effect| !CAPTION_EFFECTS.contains(&effect.package.as_str()))
+                    .collect();
+                if let Some(package) = &wanted {
+                    effects.push(doc_view::new_effect(package));
+                }
+                commands.push(Command::UpdateClip {
+                    item: id,
+                    patch: concat_doc::commands::ItemPatch {
+                        effects: Some(effects),
+                        ..Default::default()
+                    },
+                });
+            }
+        }
+        match commands.len() {
+            0 => {}
+            1 => {
+                self.apply(commands.remove(0));
+            }
+            _ => {
+                self.apply(Command::Batch { commands });
+            }
+        }
     }
 }
+
+/// The packages a caption style may put on the captions it is worn by: what
+/// a style does that a look cannot say. Taken off when a style that brings
+/// none is picked, so a change of style leaves nothing of the one before it.
+const CAPTION_EFFECTS: &[&str] = &["concat.typewriter"];
 
 /// The caption lanes a picked style goes to, given what is selected: the
 /// lane of a selected caption; else - with nothing selected - every

@@ -1,0 +1,15 @@
+# Off a title the reveal map is the identity - nought at every pixel - so
+# every word reads as already reached and the picture comes through as it
+# went in. On a title the map is the words' own order; that is checked by
+# the caption style's own run, not here.
+
+[[probe]]
+name = "default, a warm grey"
+input = [0.8, 0.5, 0.3, 1]
+expect = [0.8, 0.5, 0.3, 1]
+
+[[probe]]
+name = "minimum, half transparent"
+at = "min"
+input = [0.5, 0.2, 0.1, 0.5]
+expect = [0.5, 0.2, 0.1, 0.5]

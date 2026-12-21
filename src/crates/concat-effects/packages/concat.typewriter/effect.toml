@@ -1,0 +1,21 @@
+format = 2
+
+[effect]
+id = "concat.typewriter"
+name = "Typewriter"
+kind = "effect"
+category = "Stylize"
+order = 43
+description = "The line types itself on, word by word, from the cue's first frame. Meant for captions: on anything else it changes nothing."
+
+[[param]]
+key = "seconds"
+label = "Seconds"
+min = 0.2
+max = 10
+default = 2
+step = 0.1
+unit = "s"
+
+[wgsl]
+entry = "effect.wgsl"

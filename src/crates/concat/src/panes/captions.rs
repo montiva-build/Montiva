@@ -616,6 +616,7 @@ impl CaptionsPane {
             let _told = crate::studio::Asked::told();
             studio.apply(command);
         }
+        studio.sync_caption_effects();
         // What the timeline gained, which a cue squeezed to nothing by the
         // next one does not count towards. Nothing gained is an edit the
         // document refused, and the refusal has said so itself.
@@ -841,6 +842,7 @@ impl CaptionsPane {
         );
         let _told = crate::studio::Asked::told();
         studio.apply(Command::Batch { commands });
+        studio.sync_caption_effects();
         studio.notify(&tf("captions.addedCaptions", &[&count]), false);
     }
 
@@ -928,6 +930,7 @@ impl CaptionsPane {
         );
         let _told = crate::studio::Asked::told();
         studio.apply(command);
+        studio.sync_caption_effects();
         if self.missed > 0 {
             studio.notify(
                 &tf("captions.addedCaptionsMissed", &[&count, &self.missed]),

@@ -237,6 +237,47 @@ fn style_scene(studio: &mut crate::studio::Studio) {
         ));
     }
     log::info!("smoke: the picked caption style reached all {cues} cues of the imported track");
+
+    // The one style that does more than a look: picked, every cue must come
+    // out in its look and wearing its effect, which is what types the line
+    // on. A style that failed to put the effect there would look like any
+    // other, and nothing would say so.
+    let Some(typewriter) = concat_host::caption_styles::find(&studio.host.dirs, "concat.typewriter") else {
+        fail("the Typewriter caption style is not installed");
+    };
+    studio.apply_caption_style("concat.typewriter");
+    let typing = typewriter.title(0.09).font_weight;
+    let (mut seen, mut looked, mut wearing) = (0usize, 0usize, 0usize);
+    for lane in doc_view::lanes(studio.doc()) {
+        if doc_view::lane(studio.doc(), lane).is_none_or(|lane| lane.captions.is_none()) {
+            continue;
+        }
+        for (_, item) in doc_view::on_lane(studio.doc(), lane) {
+            let Some(title) = doc_view::title(item) else {
+                continue;
+            };
+            seen += 1;
+            if title.font_weight == typing {
+                looked += 1;
+            }
+            if item
+                .effects
+                .iter()
+                .filter_map(|entry| entry.known())
+                .any(|effect| effect.package == "concat.typewriter")
+            {
+                wearing += 1;
+            }
+        }
+    }
+    if looked != seen || wearing != seen {
+        fail(&format!(
+            "the Typewriter style reached {looked} looks and {wearing} effects of {seen} cues"
+        ));
+    }
+    log::info!(
+        "smoke: the Typewriter style reached all {seen} cues, look and effect, and the export renders them"
+    );
 }
 
 /// Ends the run as failed, with the reason in the log.
