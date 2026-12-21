@@ -44,12 +44,16 @@ lines = 1
 max_seconds = 4.0
 
 [look]
-font_family = "Hanken Grotesk"
-font_weight = 800
+font_family = "Rubik"
+font_weight = 700
+size = 1.0
 color = "#ffffff"
 outline = "#000000"
-outline_width = 0.004
+outline_width = 0.005
 shadow = true
 
 [words.upcoming]
-opacity = 0.45
+opacity = 0.35
+
+[words.spoken]
+color = "#5ee0ff"

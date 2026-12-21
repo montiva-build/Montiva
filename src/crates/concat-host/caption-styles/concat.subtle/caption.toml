@@ -44,11 +44,11 @@ lines = 2
 max_seconds = 6.0
 
 [look]
-font_family = "Hanken Grotesk"
-font_weight = 500
-size = 0.85
+font_family = "Cairo"
+font_weight = 400
+size = 0.82
 color = "#ffffff"
-plate = "#00000099"
+plate = "#000000b3"
 
 [words.other_line]
 opacity = 0.55

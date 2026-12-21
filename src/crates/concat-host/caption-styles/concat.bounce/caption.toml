@@ -28,11 +28,12 @@ lines = 1
 max_seconds = 4.0
 
 [look]
-font_family = "Hanken Grotesk"
-font_weight = 800
+font_family = "Alexandria"
+font_weight = 700
+size = 1.05
 color = "#ffffff"
 outline = "#000000"
-outline_width = 0.005
+outline_width = 0.006
 shadow = true
 
 [motion]

@@ -43,9 +43,10 @@ lines = 1
 max_seconds = 3.0
 
 [look]
-font_family = "Hanken Grotesk"
+font_family = "Cairo"
 font_weight = 700
+size = 1.0
 color = "#ffffff"
 outline = "#000000"
-outline_width = 0.005
+outline_width = 0.006
 shadow = true

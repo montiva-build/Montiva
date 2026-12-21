@@ -38,20 +38,23 @@ vi = "Từ đang nói\nsáng lên"
 "zh-TW" = "正在說的詞\n亮起來"
 
 [layout]
-chars_per_line = 28
+chars_per_line = 26
 lines = 1
 max_seconds = 3.0
 
 [look]
-font_family = "Hanken Grotesk"
-font_weight = 800
+font_family = "Cairo"
+font_weight = 700
+size = 1.1
 color = "#ffffff"
 outline = "#000000"
-outline_width = 0.005
+outline_width = 0.006
 shadow = true
 
 [words.spoken]
-color = "#ffd60a"
+color = "#101010"
+plate = "#ffd60a"
 
 [words.keyword]
-color = "#ffd60a"
+color = "#101010"
+plate = "#ffd60a"

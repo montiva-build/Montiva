@@ -23,8 +23,9 @@ lines = 1
 max_seconds = 4.0
 
 [look]
-font_family = "Hanken Grotesk"
+font_family = "Amiri"
 font_weight = 700
+size = 1.1
 color = "#ffffff"
 outline = "#000000"
 outline_width = 0.005

@@ -45,13 +45,12 @@ words_per_line = 1
 max_seconds = 1.0
 
 [look]
-font_family = "Hanken Grotesk"
-font_weight = 900
-size = 1.4
-case = "upper"
-color = "#ffffff"
+font_family = "Lalezar"
+font_weight = 400
+size = 1.55
+color = "#ffcc00"
 outline = "#000000"
-outline_width = 0.008
+outline_width = 0.01
 shadow = true
 
 [motion]

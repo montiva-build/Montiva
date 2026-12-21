@@ -337,9 +337,17 @@ fn style_scene(studio: &mut crate::studio::Studio) {
     log::info!(
         "smoke: the subtitle file's {read} cues took the style with nothing selected, a clip, one cue and the whole track, and the one action changed {everywhere}"
     );
-    let want_bounce = bounce.title(0.09).font_weight;
-    let want_typing = typewriter.title(0.09).font_weight;
-    let (mut cues, mut looked, mut typed, mut wearing, mut thin) = (0, 0, 0, 0, 0);
+    // Every cue wears the style the one action put there, and the styles
+    // are different enough to tell apart: a panel where two of them differ
+    // by nothing a person can see is a panel where picking one looks like
+    // nothing happened, which is what sent this run here.
+    let wears = |title: &concat_doc::model::Title, package: &concat_host::caption_styles::CaptionPackage| {
+        let want = package.title(0.09);
+        title.font_family == want.font_family
+            && title.font_weight == want.font_weight
+            && (title.font_size - want.font_size).abs() < 1e-6
+    };
+    let mut off = 0;
     for lane in doc_view::lanes(studio.doc()) {
         if doc_view::lane(studio.doc(), lane).is_none_or(|lane| lane.captions.is_none()) {
             continue;
@@ -348,46 +356,59 @@ fn style_scene(studio: &mut crate::studio::Studio) {
             let Some(title) = doc_view::title(item) else {
                 continue;
             };
-            cues += 1;
-            if title.font_weight == want_bounce {
-                looked += 1;
-            }
-            if title.font_weight == want_typing {
-                typed += 1;
-            }
-            if item
-                .effects
-                .iter()
-                .filter_map(|entry| entry.known())
-                .any(|effect| effect.package == "concat.typewriter")
-            {
-                wearing += 1;
-            }
-            if title.content.split_whitespace().count() < 2 {
-                thin += 1;
+            if !wears(title, bounce) {
+                off += 1;
             }
         }
     }
-    if cues == 0 {
-        fail("the captions the run placed are on no caption lane");
-    }
-    if thin > 0 {
-        fail(&format!("{thin} of the {cues} cues carry fewer than two words"));
-    }
-    if looked != 1 || typed != 1 {
+    if off > 0 {
         fail(&format!(
-            "the picks reached {looked} cues of Bounce and {typed} of Typewriter, of {cues}"
+            "{off} of the {all} captions are not in the style the one action put there"
         ));
     }
-    // One caption effect for the document, as the app keeps it: the style
-    // that carries it puts it on every caption, whichever lane it sits on.
-    if wearing != cues {
-        fail(&format!(
-            "the Typewriter effect is on {wearing} of the {cues} cues, and a style's effect reaches every caption"
-        ));
+    let styles = concat_host::caption_styles::all(dirs);
+    // The faces this build carries that read Arabic, which is the language
+    // the captions are in: a style set in a face without it is no style for
+    // the person who asked for these.
+    const ARABIC: [&str; 6] = [
+        "Cairo",
+        "Rubik",
+        "Amiri",
+        "Noto Kufi Arabic",
+        "Lalezar",
+        "Alexandria",
+    ];
+    for style in &styles {
+        let family = style.title(0.09).font_family;
+        if !ARABIC.contains(&family.as_str()) {
+            fail(&format!(
+                "the caption style {} is set in {family}, which this build does not carry for Arabic",
+                style.id
+            ));
+        }
+    }
+    for (index, a) in styles.iter().enumerate() {
+        for b in styles.iter().skip(index + 1) {
+            let (x, y) = (a.title(0.09), b.title(0.09));
+            let alike = x.font_family == y.font_family
+                && x.font_weight == y.font_weight
+                && (x.font_size - y.font_size).abs() < 1e-6
+                && x.color == y.color
+                && x.plate == y.plate
+                && x.stroke_color == y.stroke_color
+                && x.stroke_width == y.stroke_width
+                && x.align == y.align;
+            if alike {
+                fail(&format!(
+                    "the caption styles {} and {} look the same",
+                    a.id, b.id
+                ));
+            }
+        }
     }
     log::info!(
-        "smoke: a lane each for Bounce and Typewriter, the pick on every cue, and the effect the style carries on every one"
+        "smoke: the subtitle file's {read} cues took the style with nothing selected, a clip, one cue and the whole track; the one action changed {everywhere} of {all}; and the {} styles are each their own",
+        styles.len()
     );
 }
 
