@@ -1,0 +1,29 @@
+# A clean bar: white on a soft dark plate, nothing shouting.
+format = 1
+
+[caption]
+id = "concat.clean-bar"
+name_key = "captionStyle.cleanBar"
+[caption.names]
+en = "Clean Bar"
+ar = "شريط نظيف"
+
+[caption.samples]
+ar = "هادي ونضيف،\nسطر ورا سطر"
+en = "Clean and quiet,\nbar by bar"
+
+[layout]
+chars_per_line = 30
+lines = 1
+max_seconds = 3.0
+
+[look]
+font_family = "Cairo"
+font_weight = 700
+size = 0.95
+color = "#ffffff"
+plate = "#101014d9"
+
+[motion]
+kind = "rise"
+seconds = 0.12

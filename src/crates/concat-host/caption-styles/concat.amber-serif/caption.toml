@@ -1,0 +1,27 @@
+# A serif in amber, drawn thin around the letters.
+format = 1
+
+[caption]
+id = "concat.amber-serif"
+name_key = "captionStyle.amberSerif"
+[caption.names]
+en = "Amber Serif"
+ar = "أمبِر عنبري"
+
+[caption.samples]
+ar = "عنبري،\nزي الكتاب"
+en = "Amber, set\nlike a book"
+
+[layout]
+chars_per_line = 28
+lines = 1
+max_seconds = 3.2
+
+[look]
+font_family = "Amiri"
+font_weight = 700
+size = 1.35
+color = "#ffb020"
+outline = "#1a0f00"
+outline_width = 0.008
+shadow = true

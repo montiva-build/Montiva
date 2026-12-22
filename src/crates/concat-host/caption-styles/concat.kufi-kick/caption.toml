@@ -1,0 +1,33 @@
+# Heavy Kufi, white on a red plate, one line at a time.
+format = 1
+
+[caption]
+id = "concat.kufi-kick"
+name_key = "captionStyle.kufiKick"
+[caption.names]
+en = "Kufi Kick"
+ar = "كوفي قوي"
+
+[caption.samples]
+ar = "تقيل وأحمر،\nسطر واحد"
+en = "Heavy and red,\none line"
+
+[layout]
+chars_per_line = 22
+lines = 1
+words_per_line = 3
+max_seconds = 2.6
+
+[look]
+font_family = "Noto Kufi Arabic"
+font_weight = 800
+size = 1.2
+color = "#ffffff"
+plate = "#e11d48e6"
+
+[words.spoken]
+plate = "#101014e6"
+
+[motion]
+kind = "pop"
+seconds = 0.1

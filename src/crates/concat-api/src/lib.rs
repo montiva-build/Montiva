@@ -3355,7 +3355,7 @@ mod tests {
         let request: Request = serde_json::from_value(json!({
             "method": "captions.place", "path": path, "clipId": clip_id,
             "segments": [segment("one two three four")],
-            "style": "concat.highlight",
+            "style": "concat.classic",
             "layout": { "wordsPerLine": 1 }
         }))
         .expect("parses");

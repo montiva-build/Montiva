@@ -2996,6 +2996,10 @@ export component AudioPanel inherits VerticalLayout {
     /// The rate goes in Playback beside the fades: a sound clip's, whose
     /// rate has no other home. A picture's sound rides its picture's.
     in property <bool> with-speed;
+    /// Where Reduce noise sits in the clip's audio chain, or -1 when it is
+    /// not on it. The same link Treatments shows, so the two agree.
+    in property <int> noise-index: -1;
+    callback reduce-noise-toggled(on: bool);
 
     callback set(field: ClipField, value: float);
     callback commit();
@@ -3150,6 +3154,18 @@ export component AudioPanel inherits VerticalLayout {
                 glyph: root.selected.voice-kind == 0 ? Glyph.music : Glyph.waveform;
                 value <=> root.background-level;
                 changed(v) => { root.set(ClipField.background-level, v / 100); root.commit(); }
+            }
+
+            // The hiss under the voice, switchable from where the voice is
+            // being worked on: this is the same Reduce noise the Treatments
+            // list has, on the same chain, not a second one.
+            if root.selected.batch <= 1: Row {
+                label: I18n.t("clipInspector.reduceNoise");
+                label-width: 108px;
+                Switch {
+                    checked: root.noise-index >= 0;
+                    toggled(on) => { root.reduce-noise-toggled(on); }
+                }
             }
 
             if root.selected.voice-progress >= 0: VoiceRow {

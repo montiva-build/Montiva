@@ -68,7 +68,11 @@ pub const CLASSIC: &str = "concat.classic";
 /// The built-in styles' files, plain first.
 const BUILTIN_SOURCES: &[&str] = &[
     include_str!("../caption-styles/concat.classic/caption.toml"),
-    include_str!("../caption-styles/concat.highlight/caption.toml"),
+    include_str!("../caption-styles/concat.clean-bar/caption.toml"),
+    include_str!("../caption-styles/concat.amber-serif/caption.toml"),
+    include_str!("../caption-styles/concat.kufi-kick/caption.toml"),
+    include_str!("../caption-styles/concat.ice-outline/caption.toml"),
+    include_str!("../caption-styles/concat.lalezar-tape/caption.toml"),
     include_str!("../caption-styles/concat.karaoke/caption.toml"),
     include_str!("../caption-styles/concat.pop/caption.toml"),
     include_str!("../caption-styles/concat.flash/caption.toml"),
@@ -657,7 +661,7 @@ mod tests {
     #[test]
     fn every_built_in_loads_and_classic_is_first_and_plain() {
         let builtins = builtins();
-        assert_eq!(builtins.len(), 9);
+        assert_eq!(builtins.len(), 13);
         assert_eq!(builtins[0].id, CLASSIC);
         assert!(builtins[0].look.word_looks.is_none(), "classic is plain");
         for package in builtins {

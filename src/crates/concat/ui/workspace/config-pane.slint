@@ -334,6 +334,20 @@ export component ConfigPane inherits Rectangle {
     /// The colour panel's own package and the chroma key have homes of
     /// their own (Adjust, the cutout), so they do not count as a chain: a
     /// clip only graded or keyed has no Effects tab to go looking in.
+    /// Where a treatment sits in the clip's audio chain, or -1 when it is
+    /// not on it. The same eight entries `ProcessorRows.at` reads.
+    pure function audio-chain-index(id: string) -> int {
+        return root.applied-audio.length > 0 && root.applied-audio[0].id == id ? 0
+            : root.applied-audio.length > 1 && root.applied-audio[1].id == id ? 1
+            : root.applied-audio.length > 2 && root.applied-audio[2].id == id ? 2
+            : root.applied-audio.length > 3 && root.applied-audio[3].id == id ? 3
+            : root.applied-audio.length > 4 && root.applied-audio[4].id == id ? 4
+            : root.applied-audio.length > 5 && root.applied-audio[5].id == id ? 5
+            : root.applied-audio.length > 6 && root.applied-audio[6].id == id ? 6
+            : root.applied-audio.length > 7 && root.applied-audio[7].id == id ? 7
+            : -1;
+    }
+
     pure function own-link(id: string) -> bool {
         return id == "concat.adjust" || id == "concat.chroma-key";
     }
@@ -989,6 +1003,18 @@ export component ConfigPane inherits Rectangle {
                         selected: root.selected;
                         audio-tracks: root.audio-tracks;
                         with-speed: root.is-audio;
+                        // Reduce noise, where a person looking for the hiss
+                        // under the voice already is. The same link in the
+                        // same chain as the switch in Treatments: one
+                        // effect, two doors onto it.
+                        noise-index: root.audio-chain-index("concat.denoise");
+                        reduce-noise-toggled(on) => {
+                            if (on) {
+                                root.chain-add(true, "concat.denoise");
+                            } else {
+                                root.chain-remove(true, root.audio-chain-index("concat.denoise"));
+                            }
+                        }
                         set(field, value) => { root.clip-set(field, value); }
                         commit => { root.clip-commit(); }
                     }
