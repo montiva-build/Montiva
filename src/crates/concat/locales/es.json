@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "Sombra paralela",
   "textPanel.editingTitles": "Editando {0} títulos",
   "textPanel.font": "Fuente",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "FUENTE NO ENCONTRADA",
   "textPanel.fontNotFoundTip": "Esta fuente no está instalada en este equipo, así que el título se dibuja con una fuente de reserva. Instálala o elige otra.",
   "textPanel.fontWeight": "Grosor de fuente",

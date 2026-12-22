@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "ドロップシャドウ",
   "textPanel.editingTitles": "{0} 件のタイトルを編集中",
   "textPanel.font": "フォント",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "フォントが見つかりません",
   "textPanel.fontNotFoundTip": "このフォントはこの端末にインストールされていないため、代替フォントで表示しています。インストールするか、別のフォントを選んでください。",
   "textPanel.fontWeight": "フォントの太さ",

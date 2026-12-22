@@ -407,6 +407,39 @@ impl Studio {
         lane_titles
     }
 
+    /// The cues a size change writes to: every caption on the caption lanes
+    /// the selection touches, because a caption lane has one size and one
+    /// look. Empty when nothing selected is a caption, so a size on a title
+    /// off a caption lane stays that title's own.
+    pub fn caption_size_targets(&self) -> Vec<String> {
+        let mut lanes: Vec<model::LaneId> = Vec::new();
+        for id in &self.selection {
+            let Some(clip) = self.clip(id) else {
+                continue;
+            };
+            if self.kind(clip) != Kind::Text || self.lane_locked(clip.lane) {
+                continue;
+            }
+            if !doc_view::lane(self.doc(), clip.lane)
+                .is_some_and(|lane| lane.captions.is_some())
+            {
+                continue;
+            }
+            if !lanes.contains(&clip.lane) {
+                lanes.push(clip.lane);
+            }
+        }
+        let mut ids = Vec::new();
+        for lane in lanes {
+            ids.extend(
+                doc_view::on_lane(self.doc(), lane)
+                    .filter(|(_, item)| self.kind(item) == Kind::Text)
+                    .map(|(id, _)| id.to_string()),
+            );
+        }
+        ids
+    }
+
     /// The clips a batch's level writes to: two or more selected that all
     /// carry sound, though of different kinds; see [`crate::batch_volume`].
     pub(super) fn volume_targets(&self) -> Vec<String> {

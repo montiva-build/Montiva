@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "Drop shadow",
   "textPanel.editingTitles": "Editing {0} titles",
   "textPanel.font": "Font",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "FONT NOT FOUND",
   "textPanel.fontNotFoundTip": "This font is not installed on this machine, so the title is drawn in a fallback face. Install it, or pick another.",
   "textPanel.fontWeight": "Font Weight",

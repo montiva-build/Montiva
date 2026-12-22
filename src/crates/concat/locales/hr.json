@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "Sjena",
   "textPanel.editingTitles": "Uređivanje {0} naslova",
   "textPanel.font": "Font",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "FONT NIJE PRONAĐEN",
   "textPanel.fontNotFoundTip": "Ovaj font nije instaliran na ovom uređaju, pa se naslov crta zamjenskim fontom. Instalirajte ga ili odaberite drugi.",
   "textPanel.fontWeight": "Debljina fonta",

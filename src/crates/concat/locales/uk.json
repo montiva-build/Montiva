@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "Тінь",
   "textPanel.editingTitles": "Редагування титрів: {0}",
   "textPanel.font": "Шрифт",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "ШРИФТ НЕ ЗНАЙДЕНО",
   "textPanel.fontNotFoundTip": "Цей шрифт не встановлено на цьому комп’ютері, тож титр показано запасним шрифтом. Встановіть його або виберіть інший.",
   "textPanel.fontWeight": "Товщина шрифту",

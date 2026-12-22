@@ -10,6 +10,18 @@ impl Studio {
     /// One field of the selected clip, on the echo. `clip_commit` turns the
     /// accumulated edits into commands.
     pub fn clip_set(&mut self, field: ClipField, value: f32) {
+        // A caption's size is its line's, and its line is its lane's: a
+        // change to it reaches every caption on that lane, whatever is
+        // selected, so a person who selected all their cues and dragged the
+        // size gets all of them at once. Words styled apart keep their own
+        // size as a share of this one; a size is never one word's.
+        if field == ClipField::FontSize {
+            let captions = self.caption_size_targets();
+            if !captions.is_empty() {
+                self.set_caption_size(&captions, f64::from(value));
+                return;
+            }
+        }
         // Some words selected in the text box: the typography they can
         // wear goes on those words alone.
         if let Some((id, start, end)) = self.styled_words()

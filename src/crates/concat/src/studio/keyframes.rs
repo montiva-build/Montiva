@@ -2049,6 +2049,19 @@ impl Studio {
         if styles_global.get_cues() != cues as i32 {
             styles_global.set_cues(cues as i32);
         }
+        // The size the panel's control shows: the lane's own, which is every
+        // caption's on it.
+        let size = doc_view::lanes(self.doc())
+            .into_iter()
+            .filter_map(|lane| {
+                doc_view::lane(self.doc(), lane).and_then(|lane| lane.captions.clone())
+            })
+            .map(|look| look.title.font_size)
+            .next()
+            .unwrap_or(0.09);
+        if (f64::from(styles_global.get_caption_size()) - size).abs() > 1e-6 {
+            styles_global.set_caption_size(size as f32);
+        }
         let editor = app.global::<Editor>();
         set_changed(
             editor.get_captions_sheet(),

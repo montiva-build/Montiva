@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "Vetett árnyék",
   "textPanel.editingTitles": "{0} cím szerkesztése",
   "textPanel.font": "Betűtípus",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "A BETŰTÍPUS NEM TALÁLHATÓ",
   "textPanel.fontNotFoundTip": "Ez a betűtípus nincs telepítve ezen a gépen, ezért a cím tartalék betűtípussal jelenik meg. Telepítsd, vagy válassz másikat.",
   "textPanel.fontWeight": "Betűvastagság",

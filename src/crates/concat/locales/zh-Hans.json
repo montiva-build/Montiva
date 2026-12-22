@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "投影",
   "textPanel.editingTitles": "正在编辑 {0} 个标题",
   "textPanel.font": "字体",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "未找到字体",
   "textPanel.fontNotFoundTip": "此设备未安装该字体，标题以替代字体显示。请安装它，或选择其他字体。",
   "textPanel.fontWeight": "字重",

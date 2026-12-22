@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "Gölge",
   "textPanel.editingTitles": "{0} başlık düzenleniyor",
   "textPanel.font": "Yazı tipi",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "YAZI TİPİ BULUNAMADI",
   "textPanel.fontNotFoundTip": "Bu yazı tipi bu cihazda yüklü değil, bu yüzden başlık yedek bir yazı tipiyle çiziliyor. Yükleyin ya da başka birini seçin.",
   "textPanel.fontWeight": "Yazı kalınlığı",

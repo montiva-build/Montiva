@@ -252,10 +252,8 @@ impl Studio {
     ) -> Option<concat_doc::commands::RunStyle> {
         let mut patch = concat_doc::commands::RunStyle::default();
         match field {
-            ClipField::FontSize => {
-                let size = doc_view::title(self.clip(id)?)?.font_size.max(0.005);
-                patch.font_scale = Some(value.clamp(0.01, 0.5) / size);
-            }
+            // A size is the line's, never one word's: see `clip_set`.
+            ClipField::FontSize => return None,
             ClipField::FontWeight => patch.font_weight = Some(value.clamp(100.0, 900.0)),
             ClipField::Italic => patch.italic = Some(value != 0.0),
             ClipField::Underline => patch.underline = Some(value != 0.0),
@@ -391,16 +389,28 @@ impl Studio {
         // Every caption of a caption lane restyled or moved (the batch
         // `style_targets` made of one, or all of them selected): the lane's
         // look follows, so captions laid on it later take this one.
-        if let Some(first) = ids.first()
-            && let Some(after) = doc_view::item_by(&echo, first)
-            && let Some(lane) = doc_view::lane(self.committed(), after.lane)
-            && let Some(look) = lane.captions.as_ref()
-            && let Some(next) = lane_look_after(&echo, after.lane, &ids, look)
-        {
-            commands.push(Command::SetCaptionLook {
-                lane: after.lane,
-                look: Some(next),
-            });
+        // One lane at a time: a selection can span caption lanes, and each
+        // lane keeps its own look.
+        let mut seen: Vec<model::LaneId> = Vec::new();
+        for id in &ids {
+            let Some(after) = doc_view::item_by(&echo, id) else {
+                continue;
+            };
+            let lane = after.lane;
+            if seen.contains(&lane) {
+                continue;
+            }
+            seen.push(lane);
+            let Some(look) = doc_view::lane(self.committed(), lane).and_then(|lane| lane.captions.as_ref())
+            else {
+                continue;
+            };
+            if let Some(next) = lane_look_after(&echo, lane, &ids, look) {
+                commands.push(Command::SetCaptionLook {
+                    lane,
+                    look: Some(next),
+                });
+            }
         }
         // One undo step per gesture, not per pointer move: a commit that
         // changes the same things on the same clips as the last, within a
@@ -507,6 +517,100 @@ impl Studio {
         }
         self.sync_caption_effects_for(package.effect.clone());
         changed
+    }
+
+    /// One size for every caption of the project, whatever is selected: the
+    /// whole line at once, on every cue of every caption lane, as one undo
+    /// step. What the caption panel's size control sends, so a person who
+    /// imported a subtitle file sets the size of all of it once. Returns how
+    /// many cues it resized.
+    pub fn set_caption_size_everywhere(&mut self, size: f64) -> usize {
+        let lanes: Vec<model::LaneId> = doc_view::lanes(self.doc())
+            .into_iter()
+            .filter(|lane| {
+                doc_view::lane(self.doc(), *lane).is_some_and(|lane| lane.captions.is_some())
+            })
+            .collect();
+        self.set_caption_size_on(&lanes, size)
+    }
+
+    /// The size of the cues `ids` name, every one of them: their lanes' size,
+    /// because a caption lane has one look and a caption's size is part of it.
+    /// Returns how many cues it resized.
+    pub fn set_caption_size(&mut self, ids: &[String], size: f64) -> usize {
+        let mut lanes: Vec<model::LaneId> = Vec::new();
+        for id in ids {
+            let Some(clip) = self.clip(id) else {
+                continue;
+            };
+            if self.lane_locked(clip.lane) {
+                continue;
+            }
+            if !doc_view::lane(self.doc(), clip.lane)
+                .is_some_and(|lane| lane.captions.is_some())
+            {
+                continue;
+            }
+            if !lanes.contains(&clip.lane) {
+                lanes.push(clip.lane);
+            }
+        }
+        self.set_caption_size_on(&lanes, size)
+    }
+
+    /// One size on every caption of `lanes`, as one undo step - one step per
+    /// drag, since a slider asks on every move - and the lane's own look
+    /// carries it, so a caption placed there later takes it too. Returns how
+    /// many cues it resized.
+    fn set_caption_size_on(&mut self, lanes: &[model::LaneId], size: f64) -> usize {
+        let size = size.clamp(0.01, 0.5);
+        let mut commands = Vec::new();
+        let mut changed = 0;
+        for lane in lanes {
+            let Some(current) = doc_view::lane(self.doc(), *lane)
+                .and_then(|lane| lane.captions.clone())
+            else {
+                continue;
+            };
+            let mut look = current.clone();
+            look.title.font_size = size;
+            if look == current {
+                continue;
+            }
+            changed += doc_view::on_lane(self.doc(), *lane)
+                .filter(|(_, item)| doc_view::title(item).is_some())
+                .count();
+            commands.push(Command::SetCaptionLook {
+                lane: *lane,
+                look: Some(look),
+            });
+        }
+        if commands.is_empty() {
+            return 0;
+        }
+        // A slider's gesture, folded into one step: the same key each move,
+        // and `continue_gesture` says when a new drag starts.
+        let key = "caption-size".to_owned();
+        let now = std::time::Instant::now();
+        self.continue_gesture(&key, now);
+        let command = match commands.len() {
+            1 => commands.remove(0),
+            _ => Command::Batch { commands },
+        };
+        self.apply_within(&key, command);
+        self.last_commit = Some((key, now));
+        changed
+    }
+
+    /// How many captions the timeline shows, over every caption lane.
+    pub fn caption_count(&self) -> usize {
+        doc_view::lanes(self.doc())
+            .into_iter()
+            .filter(|lane| {
+                doc_view::lane(self.doc(), *lane).is_some_and(|lane| lane.captions.is_some())
+            })
+            .map(|lane| doc_view::on_lane(self.doc(), lane).count())
+            .sum()
     }
 
     /// The effect the picked caption style brings, if it brings one.

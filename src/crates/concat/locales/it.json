@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "Ombra esterna",
   "textPanel.editingTitles": "Modifica di {0} titoli",
   "textPanel.font": "Carattere",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "FONT NON TROVATO",
   "textPanel.fontNotFoundTip": "Questo font non è installato su questo dispositivo, quindi il titolo usa un font di ripiego. Installalo o scegline un altro.",
   "textPanel.fontWeight": "Peso del carattere",

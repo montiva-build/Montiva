@@ -41,7 +41,9 @@ impl Default for LaneView {
     fn default() -> Self {
         Self {
             locked: false,
-            size: TrackSize::Auto,
+            // Small is the resting height: a stack of lanes read at a glance
+            // is worth more than a filmstrip, and Auto made every lane tall.
+            size: TrackSize::Small,
         }
     }
 }

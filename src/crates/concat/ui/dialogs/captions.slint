@@ -8,6 +8,7 @@ import { Glyph, Icon } from "../icons.slint";
 import { Button, CopyChip, DialogRow, DialogSection, Field, Modal, Progress } from "../primitives/modal.slint";
 import { SegmentedControl } from "../primitives/segmented-control.slint";
 import { Select } from "../primitives/select.slint";
+import { Slider } from "../primitives/slider.slint";
 
 /// One word said on a caption style's card, painted by the engine.
 export struct CaptionCardFrame {
@@ -54,6 +55,12 @@ export global CaptionStyles {
     /// Put the picked style on every caption of the timeline, whatever is
     /// selected: one action, one undo step.
     callback apply-to-every-caption();
+    /// The size every caption wears, as the lane's look holds it.
+    in property <float> caption-size: 0.09;
+    /// One size for every caption of the project, while the hand drags.
+    callback caption-size-changed(size: float);
+    /// The drag let go: say how many captions took it.
+    callback caption-size-done();
 }
 
 /// A caption style's card: its picture, its name under it, and an accent
@@ -646,6 +653,32 @@ export component CaptionsForm inherits VerticalLayout {
                 glyph: Glyph.text-mark;
                 label: I18n.t("textPanel.applyStyleToEveryCaption");
                 clicked => { CaptionStyles.apply-to-every-caption(); }
+            }
+
+            // One size for every caption of the project, dragged rather than
+            // typed: the answer to a subtitle file whose text is too small,
+            // without touching a single cue.
+            if CaptionStyles.cues > 0: DialogRow {
+                label: I18n.t("textPanel.fontSize");
+                HorizontalLayout {
+                    spacing: 8px;
+                    Slider {
+                        horizontal-stretch: 1;
+                        minimum: 0.01;
+                        maximum: 0.5;
+                        value: CaptionStyles.caption-size;
+                        changed(v) => { CaptionStyles.caption-size-changed(v); }
+                        done() => { CaptionStyles.caption-size-done(); }
+                    }
+                    Text {
+                        text: "\{Math.round(CaptionStyles.caption-size * 1000) / 10}%";
+                        color: Theme.fg-muted;
+                        font-size: Theme.fs-prose;
+                        vertical-alignment: center;
+                        width: 46px;
+                        horizontal-alignment: right;
+                    }
+                }
             }
         }
 

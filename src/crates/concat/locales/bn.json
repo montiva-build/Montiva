@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "ড্রপ শ্যাডো",
   "textPanel.editingTitles": "{0}টি টাইটেল এডিট হচ্ছে",
   "textPanel.font": "ফন্ট",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "ফন্ট পাওয়া যায়নি",
   "textPanel.fontNotFoundTip": "এই ফন্ট এই মেশিনে ইনস্টল করা নেই, তাই টাইটেল বিকল্প ফন্টে আঁকা হচ্ছে। এটি ইনস্টল করুন, অথবা অন্যটি বেছে নিন।",
   "textPanel.fontWeight": "ফন্ট ওজন",

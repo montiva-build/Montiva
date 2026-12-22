@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "צל מוטל",
   "textPanel.editingTitles": "עריכת {0} כותרות",
   "textPanel.font": "גופן",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "הגופן לא נמצא",
   "textPanel.fontNotFoundTip": "הגופן הזה לא מותקן במחשב הזה, ולכן הכותרת מוצגת בגופן חלופי. אפשר להתקין אותו, או לבחור אחר.",
   "textPanel.fontWeight": "משקל גופן",

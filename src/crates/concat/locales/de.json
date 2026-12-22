@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "Schlagschatten",
   "textPanel.editingTitles": "{0} Titel werden bearbeitet",
   "textPanel.font": "Schrift",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "SCHRIFT NICHT GEFUNDEN",
   "textPanel.fontNotFoundTip": "Diese Schrift ist auf diesem Gerät nicht installiert, daher wird der Titel in einer Ersatzschrift gezeichnet. Installiere sie oder wähle eine andere.",
   "textPanel.fontWeight": "Schriftstärke",

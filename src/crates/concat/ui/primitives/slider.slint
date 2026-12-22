@@ -1,0 +1,86 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Jareer Abdullah
+
+import { Theme } from "../theme/theme.slint";
+
+// A horizontal slider: press anywhere on the track or drag the handle, and
+// the value follows the pointer. The gesture a person reaches for without
+// leaving the picture, where a number box asks them to type one.
+export component Slider inherits Rectangle {
+    in property <float> value;
+    in property <float> minimum: 0;
+    in property <float> maximum: 1;
+    in property <bool> enabled: true;
+
+    callback changed(value: float);
+    /// The hand let go: one thing to say about the whole gesture.
+    callback done();
+
+    height: 20px;
+    min-width: 60px;
+
+    /// Where the handle sits, 0 to 1.
+    out property <float> fraction: (root.maximum - root.minimum) == 0
+        ? 0
+        : Math.max(0, Math.min(1, (root.value - root.minimum) / (root.maximum - root.minimum)));
+
+    pure function value-at(x: length) -> float {
+        let share = Math.max(0, Math.min(1, x / Math.max(1px, root.width)));
+        return root.minimum + share * (root.maximum - root.minimum);
+    }
+
+    track := Rectangle {
+        x: 0;
+        y: (root.height - self.height) / 2;
+        width: root.width;
+        height: 4px;
+        border-radius: 2px;
+        background: Theme.line-strong;
+    }
+
+    Rectangle {
+        x: 0;
+        y: (root.height - self.height) / 2;
+        width: root.width * root.fraction;
+        height: 4px;
+        border-radius: 2px;
+        background: root.enabled ? Theme.accent : Theme.line-strong;
+    }
+
+    handle := Rectangle {
+        x: root.width * root.fraction - self.width / 2;
+        y: (root.height - self.height) / 2;
+        width: 12px;
+        height: 12px;
+        border-radius: 6px;
+        background: Theme.fg;
+        border-width: 2px;
+        border-color: root.enabled ? Theme.accent : Theme.line-strong;
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: root.enabled ? MouseCursor.pointer : MouseCursor.default;
+        pointer-event(event) => {
+            if (event.kind == PointerEventKind.down) {
+                root.changed(root.value-at(self.mouse-x));
+                return EventResult.accept;
+            }
+            if (event.kind == PointerEventKind.move && self.pressed) {
+                root.changed(root.value-at(self.mouse-x));
+                return EventResult.accept;
+            }
+            return EventResult.reject;
+        }
+        moved => {
+            if (self.pressed) {
+                root.changed(root.value-at(self.mouse-x));
+            }
+        }
+        changed pressed => {
+            if (!self.pressed) {
+                root.done();
+            }
+        }
+    }
+}

@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "Slagschaduw",
   "textPanel.editingTitles": "Titels bewerken: {0}",
   "textPanel.font": "Lettertype",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "LETTERTYPE NIET GEVONDEN",
   "textPanel.fontNotFoundTip": "Dit lettertype is niet op deze computer geïnstalleerd, dus de titel wordt in een vervangend lettertype getekend. Installeer het, of kies een ander.",
   "textPanel.fontWeight": "Tekendikte",

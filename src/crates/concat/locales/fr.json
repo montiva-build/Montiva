@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "Ombre portée",
   "textPanel.editingTitles": "Modification de {0} titres",
   "textPanel.font": "Police",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "POLICE INTROUVABLE",
   "textPanel.fontNotFoundTip": "Cette police n'est pas installée sur cet appareil : le titre est dessiné avec une police de secours. Installez-la ou choisissez-en une autre.",
   "textPanel.fontWeight": "Graisse de la police",

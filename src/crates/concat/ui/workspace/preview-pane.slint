@@ -1123,23 +1123,13 @@ export component PreviewPane inherits Rectangle {
                 property <bool> panning;
                 mouse-cursor: self.panning ? MouseCursor.grabbing : MouseCursor.default;
 
+                // The wheel leaves the picture exactly as it is. It used to
+                // zoom and pan it, and a hand scrolling up towards the
+                // timeline sent the frame off the pane - the picture clipped,
+                // half of it gone, and nothing on screen saying why. The
+                // frame stays centred and large; the Fit button is the one
+                // way back, and it is not needed if nothing moves it.
                 scroll-event(event) => {
-                    if (event.modifiers.control || event.modifiers.meta) {
-                        // The same gesture the lanes take, at the same
-                        // rate: proportional to the distance, clamped so
-                        // one enormous delta cannot jump octaves. Up is in.
-                        viewport.zoom-about(
-                            Math.max(0.5, Math.min(2.0, Math.pow(1.0025, event.delta-y / 1px))),
-                            self.mouse-x, self.mouse-y);
-                        return EventResult.accept;
-                    }
-                    // Both axes pan. A wheel with no horizontal axis of its
-                    // own pans sideways with shift, as it does everywhere.
-                    if (event.modifiers.shift && event.delta-x == 0px) {
-                        viewport.pan-by(event.delta-y, 0px);
-                    } else {
-                        viewport.pan-by(event.delta-x, event.delta-y);
-                    }
                     return EventResult.accept;
                 }
                 pointer-event(event) => {

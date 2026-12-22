@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "ظل منسدل",
   "textPanel.editingTitles": "تحرير {0} عناوين",
   "textPanel.font": "الخط",
+  "textPanel.fontSize": "حجم الخط",
+  "textPanel.resizedCaptions": "اتغير حجم {0} كابشن",
   "textPanel.fontNotFound": "الخط غير موجود",
   "textPanel.fontNotFoundTip": "هذا الخط غير مثبّت على هذا الجهاز، لذا يُرسم العنوان بخط بديل. ثبّته، أو اختر خطًا آخر.",
   "textPanel.fontWeight": "سُمك الخط",

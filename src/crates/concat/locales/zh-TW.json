@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "投影",
   "textPanel.editingTitles": "正在編輯 {0} 個標題",
   "textPanel.font": "字型",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "找不到字型",
   "textPanel.fontNotFoundTip": "此裝置未安裝該字型，標題以替代字型顯示。請安裝它，或選擇其他字型。",
   "textPanel.fontWeight": "字重",

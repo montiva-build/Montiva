@@ -1935,6 +1935,21 @@ fn start(project: Option<std::path::PathBuf>, smoke: Smoke) -> Result<(), slint:
             );
             state.notify(&said, false);
         }));
+    // One size for every caption of the project, from the panel's slider:
+    // live while it is dragged, and said once when the hand lets go.
+    app.global::<crate::ui::CaptionStyles>()
+        .on_caption_size_changed(on_window!(|state, size: f32| {
+            state.set_caption_size_everywhere(f64::from(size));
+        }));
+    app.global::<crate::ui::CaptionStyles>()
+        .on_caption_size_done(on_window!(|state| {
+            let count = state.caption_count();
+            if count == 0 {
+                return;
+            }
+            let said = crate::i18n::tf("textPanel.resizedCaptions", &[&count]);
+            state.notify(&said, false);
+        }));
     app.global::<crate::ui::CaptionStyles>()
         .on_picked(on_window!(|state, id: SharedString| {
             state.prefs.caption_look = Some(id.to_string());

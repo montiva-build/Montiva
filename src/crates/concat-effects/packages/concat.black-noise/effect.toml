@@ -3,14 +3,14 @@ format = 2
 [effect]
 id = "concat.black-noise"
 name = "Black Noise"
-version = 1
+version = 2
 kind = "effect"
 category = "Stylize"
 shelves = ["Retro & Film"]
 order = 42
 intensity = "amount"
 aliases = ["black-noise"]
-description = "Black-and-white speckle, dancing like a print gone bad."
+description = "Dark torn edges creeping in from the frame, crawling at the speed you set."
 
 [[param]]
 key = "amount"
@@ -19,6 +19,16 @@ type = "int"
 min = 2
 max = 100
 default = 30
+step = 1
+unit = "%"
+
+[[param]]
+key = "speed"
+label = "Speed"
+type = "int"
+min = 0
+max = 100
+default = 33
 step = 1
 unit = "%"
 

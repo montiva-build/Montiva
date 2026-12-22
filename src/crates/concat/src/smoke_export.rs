@@ -361,6 +361,71 @@ fn style_scene(studio: &mut crate::studio::Studio) {
     log::info!(
         "smoke: the subtitle file's {read} cues took the style with nothing selected, a clip, one cue and the whole track, and the one action changed {everywhere}"
     );
+    // One size for every caption of the project, which is what a person
+    // does after importing a subtitle file: drag the size once and expect
+    // every cue to take it. A caption's size is its lane's, so one change
+    // reaches every cue of it, and no cue keeps the old one.
+    let sizes = |studio: &crate::studio::Studio| -> Vec<f64> {
+        doc_view::items(studio.doc())
+            .into_iter()
+            .filter_map(|(_, item)| doc_view::title(item).map(|title| title.font_size))
+            .collect()
+    };
+    let before = sizes(studio);
+    let wanted = if (before.first().copied().unwrap_or(0.09) - 0.16).abs() < 1e-6 {
+        0.11
+    } else {
+        0.16
+    };
+    let resized = studio.set_caption_size_everywhere(wanted);
+    studio.flush_commit();
+    if resized != before.len() || before.is_empty() {
+        fail(&format!(
+            "one size for every caption reached {resized} of the {} on the timeline",
+            before.len()
+        ));
+    }
+    let kept = sizes(studio)
+        .into_iter()
+        .filter(|size| (*size - wanted).abs() > 1e-6)
+        .count();
+    if kept > 0 {
+        fail(&format!(
+            "{kept} of the {} captions kept the old size after one size was set for all of them",
+            before.len()
+        ));
+    }
+    // The lane's own look carries it, so a caption placed on it later takes
+    // the new size rather than the one it was imported with.
+    let carried = doc_view::lane(studio.doc(), caption_lane)
+        .and_then(|lane| lane.captions.as_ref())
+        .map(|look| look.title.font_size)
+        .unwrap_or(0.0);
+    if (carried - wanted).abs() > 1e-6 {
+        fail(&format!(
+            "the lane kept {carried} for the captions placed on it later, not {wanted}"
+        ));
+    }
+    // And the same size from one cue selected, the way the Text tab's slider
+    // reaches it: the whole line, every cue on its lane, in one step.
+    let one = wanted + 0.02;
+    studio.selection = cue_ids.iter().take(1).cloned().collect();
+    studio.clip_set(crate::ui::ClipField::FontSize, one as f32);
+    studio.flush_commit();
+    let kept = sizes(studio)
+        .into_iter()
+        .filter(|size| (*size - one).abs() > 1e-6)
+        .count();
+    if kept > 0 {
+        fail(&format!(
+            "{kept} captions did not take the size set from one selected cue"
+        ));
+    }
+    studio.selection.clear();
+    log::info!(
+        "smoke: one size resized {resized} captions and the lane kept it, and a size set from one selected cue reached every cue of its line"
+    );
+
     // Every cue wears the style the one action put there, and the styles
     // are different enough to tell apart: a panel where two of them differ
     // by nothing a person can see is a panel where picking one looks like

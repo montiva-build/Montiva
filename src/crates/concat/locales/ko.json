@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "그림자",
   "textPanel.editingTitles": "제목 {0}개 편집 중",
   "textPanel.font": "글꼴",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "글꼴을 찾을 수 없음",
   "textPanel.fontNotFoundTip": "이 글꼴이 이 기기에 설치되어 있지 않아 대체 글꼴로 표시됩니다. 설치하거나 다른 글꼴을 선택하세요.",
   "textPanel.fontWeight": "글꼴 굵기",

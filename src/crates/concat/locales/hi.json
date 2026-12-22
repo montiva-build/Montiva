@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "ड्रॉप शैडो",
   "textPanel.editingTitles": "{0} टाइटल संपादित हो रहे हैं",
   "textPanel.font": "फ़ॉन्ट",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "फ़ॉन्ट नहीं मिला",
   "textPanel.fontNotFoundTip": "यह फ़ॉन्ट इस मशीन पर इंस्टॉल नहीं है, इसलिए टाइटल किसी वैकल्पिक फ़ॉन्ट में दिखाया जा रहा है। इसे इंस्टॉल करें, या कोई दूसरा चुनें।",
   "textPanel.fontWeight": "फ़ॉन्ट मोटाई",

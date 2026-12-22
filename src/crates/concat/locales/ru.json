@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "Тень",
   "textPanel.editingTitles": "Редактирование {0} титров",
   "textPanel.font": "Шрифт",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "ШРИФТ НЕ НАЙДЕН",
   "textPanel.fontNotFoundTip": "Этот шрифт не установлен на этом устройстве, поэтому заголовок отображается запасным шрифтом. Установите его или выберите другой.",
   "textPanel.fontWeight": "Насыщенность шрифта",

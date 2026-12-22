@@ -10,6 +10,7 @@ import { SegmentedControl } from "../primitives/segmented-control.slint";
 import { Select } from "../primitives/select.slint";
 import { FontPicker } from "font-picker.slint";
 import { NumberField } from "../primitives/number-field.slint";
+import { Slider } from "../primitives/slider.slint";
 import { Button } from "../primitives/modal.slint";
 import {
     ColourField, HelpButton, InspectorFmt, Param, ParamFormat, SwitchRow,
@@ -429,6 +430,38 @@ export component TextPanel inherits VerticalLayout {
             }
         }
 
+        // The size of the whole line, right under the face it is set in and
+        // reached by dragging rather than by typing: CapCut's order, and
+        // CapCut's gesture. A caption lane has one size, so this reaches
+        // every caption on the lane, and the caption panel's control sets
+        // the size of every caption in the project at once.
+        Row {
+            label: I18n.t("textPanel.fontSize");
+            label-width: root.label-w;
+            HorizontalLayout {
+                spacing: 8px;
+                size-slider := Slider {
+                    horizontal-stretch: 1;
+                    minimum: 0.01;
+                    maximum: 0.5;
+                    value: root.size;
+                    changed(v) => {
+                        root.size = v;
+                        root.set(ClipField.font-size, v);
+                        root.commit();
+                    }
+                }
+                Text {
+                    text: "\{Math.round(root.size * 1000) / 10}%";
+                    color: Theme.fg-muted;
+                    font-size: Theme.fs-prose;
+                    vertical-alignment: center;
+                    width: 46px;
+                    horizontal-alignment: right;
+                }
+            }
+        }
+
         // This look, kept: what new titles and generated captions start
         // from. The words stay this title's own.
         Row {
@@ -452,19 +485,6 @@ export component TextPanel inherits VerticalLayout {
                     root.commit();
                 }
             }
-        }
-
-        Param {
-            label: I18n.t("common.size");
-            value <=> root.size;
-            minimum: 0.01;
-            maximum: 0.5;
-            step: 0.005;
-            default-value: 0.09;
-            fmt: ParamFormat.height;
-            unit: "%";
-            unit-scale: 100;
-            changed(v) => { root.set(ClipField.font-size, v); root.commit(); }
         }
 
         // Each caption shows what it does: a bold B, a slanted I, a U and

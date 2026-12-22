@@ -227,7 +227,7 @@ impl Studio {
         self.lanes
             .lane_view
             .get(track_id)
-            .map_or(TrackSize::Auto, |view| view.size)
+            .map_or(TrackSize::Small, |view| view.size)
     }
 
     /// How tall one lane is drawn: a lane takes the height of the tallest

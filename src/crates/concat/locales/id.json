@@ -1178,6 +1178,8 @@
   "textPanel.dropShadow": "Bayangan jatuh",
   "textPanel.editingTitles": "Mengedit {0} judul",
   "textPanel.font": "Font",
+  "textPanel.fontSize": "Font size",
+  "textPanel.resizedCaptions": "Resized {0} captions",
   "textPanel.fontNotFound": "FONT TIDAK DITEMUKAN",
   "textPanel.fontNotFoundTip": "Font ini tidak terinstal di mesin ini, jadi judul ditampilkan dengan font pengganti. Instal font tersebut, atau pilih yang lain.",
   "textPanel.fontWeight": "Ketebalan Font",
