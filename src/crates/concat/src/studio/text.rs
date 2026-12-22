@@ -441,6 +441,10 @@ impl Studio {
         let Some(package) = concat_host::caption_styles::find(&self.host.dirs, id) else {
             return;
         };
+        // A title that is not a caption takes the same look, in the same
+        // click: the styles are the presets the Text tab shows, and a title
+        // off a caption lane is still text somebody wants to look like one.
+        self.apply_caption_style_to_titles(&package);
         let mut commands = Vec::new();
         for lane in caption_style_lanes(self.doc(), &self.selection) {
             let Some(current) = doc_view::lane(self.doc(), lane).and_then(|lane| lane.captions.clone())
@@ -469,6 +473,56 @@ impl Studio {
             }
         }
         self.sync_caption_effects_for(package.effect.clone());
+    }
+
+    /// The look of `package` on every selected title that is not a caption,
+    /// as one step, its own size and place kept: a caption lane's look is
+    /// the lane's, and `apply_caption_style` writes that one.
+    fn apply_caption_style_to_titles(
+        &mut self,
+        package: &concat_host::caption_styles::CaptionPackage,
+    ) {
+        let ids: Vec<String> = self
+            .edit_targets()
+            .into_iter()
+            .filter(|id| {
+                self.clip(id).is_some_and(|clip| {
+                    self.kind(clip) == Kind::Text
+                        && !self.lane_locked(clip.lane)
+                        && !doc_view::lane(self.doc(), clip.lane)
+                            .is_some_and(|lane| lane.captions.is_some())
+                })
+            })
+            .collect();
+        if ids.is_empty() {
+            return;
+        }
+        self.commit_targets = ids.clone();
+        self.begin_echo();
+        for id in &ids {
+            let size = self
+                .clip(id)
+                .and_then(doc_view::title)
+                .map_or(0.09, |title| title.font_size);
+            let look = package.title(size);
+            self.echo_edit(id, |clip| {
+                if let Some(text) = doc_view::title_mut(clip) {
+                    // The look is the package's; the words, the stretches of
+                    // them styled apart and when each is said stay this
+                    // title's own.
+                    let (content, runs, words) = (
+                        text.content.clone(),
+                        text.runs.clone(),
+                        text.words.clone(),
+                    );
+                    *text = look.clone();
+                    text.content = content;
+                    text.runs = runs;
+                    text.words = words;
+                }
+            });
+        }
+        self.clip_commit();
     }
 
     /// The style `id` on every caption of every caption lane, whatever is

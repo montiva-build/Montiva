@@ -9,6 +9,7 @@ import { IconButton, Row, Section, SectionBody, SectionHeader } from "../primiti
 import { SegmentedControl } from "../primitives/segmented-control.slint";
 import { Select } from "../primitives/select.slint";
 import { FontPicker } from "font-picker.slint";
+import { CaptionStyleGrid } from "../dialogs/captions.slint";
 import { NumberField } from "../primitives/number-field.slint";
 import { Slider } from "../primitives/slider.slint";
 import { Button } from "../primitives/modal.slint";
@@ -373,6 +374,22 @@ export component TextPanel inherits VerticalLayout {
                     clicked => { root.select-words(0, 0); }
                 }
             }
+        }
+    }
+
+    // ── the styles ───────────────────────────────────────────────────────
+    // The caption styles, where the text is edited: the same grid the
+    // Captions panel shows, each card drawn as it will be, and one click
+    // puts it on the text selected. A person changing how the words look
+    // should not have to leave the words to do it.
+    Section {
+        styles := SectionHeader {
+            title: I18n.t("textPanel.style");
+            collapsible: true;
+        }
+
+        if styles.open: SectionBody {
+            CaptionStyleGrid {}
         }
     }
 
